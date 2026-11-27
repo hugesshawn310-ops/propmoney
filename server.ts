@@ -190,6 +190,16 @@ async function startServer() {
     res.send(generateSitemapXml());
   });
 
+  // Canonical redirect from plural /products/:slug page route to /product/:slug
+  // (Static assets like /products/*.jpg have file extensions and are excluded)
+  app.get('/products/:slug', (req, res, next) => {
+    const { slug } = req.params;
+    if (!slug || /\.[a-z0-9]+$/i.test(slug)) {
+      return next();
+    }
+    return res.redirect(301, `/product/${encodeURIComponent(slug)}`);
+  });
+
   // Serve Vite in dev or static in prod with SSR & Dynamic Metadata Injection
   if (!isProd) {
     const vite = await createViteServer({

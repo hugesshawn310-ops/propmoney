@@ -12,7 +12,8 @@ export type PageId =
   | 'bulk-studio'
   | 'studio-portal'
   | 'blog'
-  | 'product';
+  | 'product'
+  | 'not-found';
 
 export type StackSize = '50' | '100' | '250' | '1000';
 

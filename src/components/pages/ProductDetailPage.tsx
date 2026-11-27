@@ -3,6 +3,7 @@ import { Product, StackSize, PageId } from '../../types';
 import { STACK_OPTIONS, PRODUCTS } from '../../data/products';
 import { Breadcrumbs } from '../Breadcrumbs';
 import { BanknoteVisual } from '../BanknoteVisual';
+import { CURRENCY_TO_CATEGORY_SLUG, isModifiedClick } from '../../utils/router';
 import {
   Star,
   ShieldCheck,
@@ -29,6 +30,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   onNavigate,
 }) => {
   const [selectedSize, setSelectedSize] = useState<StackSize>('100');
+  const [visualMode, setVisualMode] = useState<'photo' | 'optics'>(product.image ? 'photo' : 'optics');
   const [isAdded, setIsAdded] = useState(false);
 
   const currentStack = STACK_OPTIONS.find((s) => s.size === selectedSize) || STACK_OPTIONS[1];
@@ -45,13 +47,15 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
     (p) => p.category === product.category && p.id !== product.id
   ).slice(0, 3);
 
+  const categorySlug = product.currency ? CURRENCY_TO_CATEGORY_SLUG[product.currency] : undefined;
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       {/* Breadcrumb Navigation */}
       <Breadcrumbs
         items={[
           { label: 'Shop All', page: 'shop' },
-          { label: product.category, page: 'shop' },
+          { label: product.category || 'Prop Banknotes', page: 'shop', slug: categorySlug },
           { label: product.name },
         ]}
         onNavigate={onNavigate}
@@ -62,28 +66,71 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
         
         {/* Left Column: Visual Showcase & Gallery */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="rounded-3xl bg-neutral-900/90 border border-neutral-800 p-6 sm:p-8 flex flex-col items-center justify-center relative overflow-hidden shadow-2xl">
-            <div className="absolute top-4 left-4 z-20 flex items-center gap-2">
-              <span className="text-[10px] font-mono font-bold uppercase px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                100% RBA Section 22 Compliant
-              </span>
-              {product.tag && (
-                <span className="text-[10px] font-mono font-bold uppercase px-3 py-1 rounded-full bg-amber-500 text-neutral-950">
-                  {product.tag}
+          <div className="rounded-3xl bg-neutral-900/90 border border-neutral-800 p-5 sm:p-6 flex flex-col items-center justify-center relative overflow-hidden shadow-2xl space-y-4">
+            <div className="w-full flex flex-wrap items-center justify-between gap-2 z-20">
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-mono font-bold uppercase px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                  100% RBA Section 22 Compliant
                 </span>
+                {product.tag && (
+                  <span className="text-[10px] font-mono font-bold uppercase px-3 py-1 rounded-full bg-amber-500 text-neutral-950">
+                    {product.tag}
+                  </span>
+                )}
+              </div>
+
+              {product.image && (
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setVisualMode('photo')}
+                    className={`px-2.5 py-1 rounded text-[10px] font-mono font-bold transition-all cursor-pointer ${
+                      visualMode === 'photo'
+                        ? 'bg-amber-500 text-neutral-950 shadow-sm'
+                        : 'bg-neutral-950 text-neutral-400 hover:text-white border border-neutral-800'
+                    }`}
+                  >
+                    HD Studio Photo
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setVisualMode('optics')}
+                    className={`px-2.5 py-1 rounded text-[10px] font-mono font-bold transition-all cursor-pointer ${
+                      visualMode === 'optics'
+                        ? 'bg-amber-500 text-neutral-950 shadow-sm'
+                        : 'bg-neutral-950 text-neutral-400 hover:text-white border border-neutral-800'
+                    }`}
+                  >
+                    4K Viewfinder
+                  </button>
+                </div>
               )}
             </div>
 
-            <div className="w-full my-6 flex items-center justify-center">
-              <BanknoteVisual
-                denomination={product.denomination}
-                colorName={product.colorName}
-                accentColor={product.accentColor}
-                bgGradient={product.bgGradient}
-                borderColor={product.borderColor}
-                size={selectedSize}
-                imageUrl={product.image}
-              />
+            <div className="w-full flex items-center justify-center">
+              {visualMode === 'photo' && product.image ? (
+                <div className="relative w-full aspect-16/10 rounded-2xl overflow-hidden bg-neutral-950 border border-neutral-800">
+                  <img
+                    src={product.image}
+                    alt={`${product.name} - 4K Film Prop Specimen`}
+                    referrerPolicy="no-referrer"
+                    width="800"
+                    height="500"
+                    className="w-full h-full object-cover"
+                  />
+                  {product.currency && (
+                    <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-black/80 backdrop-blur-xs border border-neutral-700 text-[11px] font-mono font-bold text-amber-300">
+                      {product.currency} • {product.category || 'Prop Note'}
+                    </span>
+                  )}
+                </div>
+              ) : (
+                <BanknoteVisual
+                  denomination={product.denomination}
+                  showStackEffect={true}
+                  interactiveCameraPreview={true}
+                />
+              )}
             </div>
 
             <div className="w-full text-center text-xs font-mono text-neutral-400 pt-2 border-t border-neutral-800/80">
@@ -254,6 +301,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             <a
               href="/shop"
               onClick={(e) => {
+                if (isModifiedClick(e)) return;
                 e.preventDefault();
                 onNavigate('shop');
               }}
@@ -274,6 +322,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                   <a
                     href={`/product/${rp.slug}`}
                     onClick={(e) => {
+                      if (isModifiedClick(e)) return;
                       e.preventDefault();
                       onNavigate('product', rp.slug);
                     }}
@@ -302,6 +351,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                   <a
                     href={`/product/${rp.slug}`}
                     onClick={(e) => {
+                      if (isModifiedClick(e)) return;
                       e.preventDefault();
                       onNavigate('product', rp.slug);
                     }}

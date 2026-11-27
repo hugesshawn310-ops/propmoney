@@ -3,10 +3,15 @@ import { Product, StackSize } from '../types';
 import { ProductCard } from './ProductCard';
 import { Sparkles, SlidersHorizontal, ShieldAlert, CheckCircle, Flame } from 'lucide-react';
 
+import { isModifiedClick } from '../utils/router';
+import { PageId } from '../types';
+
 interface ProductCatalogProps {
   products: Product[];
   onAddToCart: (product: Product, stackSize: StackSize, count: number, price: number) => void;
   onQuickView: (product: Product) => void;
+  onSelectProduct?: (product: Product) => void;
+  onNavigate?: (page: PageId, slug?: string) => void;
   filteredDenomination?: string | null;
 }
 
@@ -14,6 +19,8 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
   products,
   onAddToCart,
   onQuickView,
+  onSelectProduct,
+  onNavigate,
   filteredDenomination,
 }) => {
   const [filterTag, setFilterTag] = useState<string>('all');
@@ -81,6 +88,7 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
               product={product}
               onAddToCart={onAddToCart}
               onQuickView={onQuickView}
+              onSelectProduct={onSelectProduct}
             />
           ))}
         </div>
@@ -102,7 +110,12 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
           </div>
 
           <a
-            href="#rba-guidelines"
+            href="/rba-guidelines"
+            onClick={(e) => {
+              if (!onNavigate || isModifiedClick(e)) return;
+              e.preventDefault();
+              onNavigate('rba-guidelines');
+            }}
             className="shrink-0 px-4 py-2.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-200 hover:text-white text-xs font-mono font-bold border border-neutral-700 transition-colors"
           >
             Review Legal Checklist →

@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Product, PageId } from '../types';
 import { PAGE_ROUTES } from './Breadcrumbs';
+import { isModifiedClick } from '../utils/router';
 
 interface NavbarProps {
   cartCount: number;
@@ -63,6 +64,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <a
             href="/"
             onClick={(e) => {
+              if (isModifiedClick(e)) return;
               e.preventDefault();
               handleNavClick('home');
             }}
@@ -96,6 +98,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   key={link.id}
                   href={href}
                   onClick={(e) => {
+                    if (isModifiedClick(e)) return;
                     e.preventDefault();
                     handleNavClick(link.id);
                   }}
@@ -193,10 +196,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Action Links: Account & Cart */}
           <div className="flex items-center gap-2 sm:gap-3">
-            {/* Account Button (ABN / Studio Tax Invoice) */}
-            <button
-              type="button"
-              onClick={onOpenAccount}
+            {/* Account Link (ABN / Studio Tax Invoice) */}
+            <a
+              href="/studio-portal"
+              onClick={(e) => {
+                if (isModifiedClick(e)) return;
+                e.preventDefault();
+                onOpenAccount();
+              }}
               className={`flex items-center gap-1.5 text-xs px-3 py-2 rounded-lg transition-all cursor-pointer ${
                 currentPage === 'studio-portal'
                   ? 'bg-amber-400 text-neutral-950 font-bold border border-amber-300 shadow-md shadow-amber-500/20'
@@ -206,7 +213,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <User className={`w-4 h-4 ${currentPage === 'studio-portal' ? 'text-neutral-950' : 'text-amber-400'}`} />
               <span className="hidden md:inline font-medium">Studio Portal</span>
-            </button>
+            </a>
 
             {/* Cart Button */}
             <button
@@ -246,6 +253,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   key={link.id}
                   href={href}
                   onClick={(e) => {
+                    if (isModifiedClick(e)) return;
                     e.preventDefault();
                     handleNavClick(link.id);
                   }}

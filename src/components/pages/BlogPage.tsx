@@ -3,6 +3,7 @@ import { PageId } from '../../types';
 import { Breadcrumbs } from '../Breadcrumbs';
 import { BLOG_POSTS, BlogPost } from '../../data/blogData';
 import { PRODUCTS } from '../../data/products';
+import { isModifiedClick } from '../../utils/router';
 import { Clapperboard, Calendar, Clock, User, ArrowRight, ShieldCheck, Tag } from 'lucide-react';
 
 interface BlogPageProps {
@@ -128,6 +129,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ currentSlug, onNavigate }) =
                   <a
                     href={`/product/${p.slug}`}
                     onClick={(e) => {
+                      if (isModifiedClick(e)) return;
                       e.preventDefault();
                       onNavigate('product', p.slug);
                     }}
@@ -188,6 +190,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ currentSlug, onNavigate }) =
               <a
                 href={`/blog/${post.slug}`}
                 onClick={(e) => {
+                  if (isModifiedClick(e)) return;
                   e.preventDefault();
                   onNavigate('blog', post.slug);
                 }}
@@ -212,6 +215,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ currentSlug, onNavigate }) =
                   <a
                     href={`/blog/${post.slug}`}
                     onClick={(e) => {
+                      if (isModifiedClick(e)) return;
                       e.preventDefault();
                       onNavigate('blog', post.slug);
                     }}
@@ -229,6 +233,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ currentSlug, onNavigate }) =
               <a
                 href={`/blog/${post.slug}`}
                 onClick={(e) => {
+                  if (isModifiedClick(e)) return;
                   e.preventDefault();
                   onNavigate('blog', post.slug);
                 }}

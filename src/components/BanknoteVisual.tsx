@@ -19,8 +19,8 @@ export const BanknoteVisual: React.FC<BanknoteVisualProps> = ({
   const [isCameraActive, setIsCameraActive] = useState(false);
   const [isFlipped, setIsFlipped] = useState(false);
 
-  // Palette definitions matching authentic Australian currency tones
-  const palette = {
+  // Palette definitions matching authentic currency tones
+  const palettes = {
     '5': {
       bg: 'from-pink-600 via-pink-700 to-fuchsia-900',
       border: 'border-pink-400/60',
@@ -81,6 +81,30 @@ export const BanknoteVisual: React.FC<BanknoteVisualProps> = ({
       badge: 'CINEMA EMERALD',
       hologramHue: 'from-emerald-300 via-teal-300 to-yellow-200',
     },
+    '200': {
+      bg: 'from-yellow-600 via-amber-700 to-yellow-950',
+      border: 'border-yellow-400/70',
+      textAccent: 'text-yellow-100',
+      accentBg: 'bg-yellow-500',
+      bandBg: 'bg-yellow-950 text-yellow-100',
+      num: '200',
+      name: 'TWO HUNDRED NOTES',
+      heroFigure: 'ART NOUVEAU CINEMA',
+      badge: 'OCHRE SPECIMEN',
+      hologramHue: 'from-yellow-200 via-amber-300 to-emerald-200',
+    },
+    '500': {
+      bg: 'from-purple-600 via-violet-800 to-indigo-950',
+      border: 'border-purple-400/70',
+      textAccent: 'text-purple-100',
+      accentBg: 'bg-purple-500',
+      bandBg: 'bg-purple-950 text-purple-100',
+      num: '500',
+      name: 'FIVE HUNDRED NOTES',
+      heroFigure: 'DIRECTOR VAULT SERIES',
+      badge: 'VIOLET SPECIMEN',
+      hologramHue: 'from-purple-300 via-fuchsia-300 to-sky-300',
+    },
     'bundle': {
       bg: 'from-amber-600 via-neutral-800 to-emerald-700',
       border: 'border-amber-400/70',
@@ -93,7 +117,8 @@ export const BanknoteVisual: React.FC<BanknoteVisualProps> = ({
       badge: 'MIXED CURRENCY STACK',
       hologramHue: 'from-amber-300 via-yellow-200 to-emerald-300',
     },
-  }[denomination];
+  };
+  const palette = (palettes as Record<string, typeof palettes['100']>)[denomination] || palettes['100'];
 
   const toggleCamera = (e: React.MouseEvent) => {
     e.stopPropagation();

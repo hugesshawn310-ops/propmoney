@@ -122,6 +122,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               product={product}
               onAddToCart={onAddToCart}
               onQuickView={onQuickView}
+              onSelectProduct={(p) => onNavigate('product', p.slug || p.id)}
             />
           ))}
         </div>

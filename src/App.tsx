@@ -21,7 +21,12 @@ import { ContactPage } from './components/pages/ContactPage';
 import { ProductDetailPage } from './components/pages/ProductDetailPage';
 import { BlogPage } from './components/pages/BlogPage';
 import { PAGE_ROUTES } from './components/Breadcrumbs';
-import { CheckCircle2 } from 'lucide-react';
+import {
+  RouteState,
+  resolvePathToState,
+  syncDocumentMeta,
+} from './utils/router';
+import { CheckCircle2, ArrowLeft, ShoppingBag } from 'lucide-react';
 
 export default function App() {
   // Cart State persisted locally, starting empty for new visitors
@@ -48,11 +53,20 @@ export default function App() {
     }
   }, [cartItems]);
 
-  // Page Routing State: each header menu leads to its own dedicated page
-  const [currentPage, setCurrentPage] = useState<PageId>('home');
-  const [activeProductSlug, setActiveProductSlug] = useState<string>('');
-  const [activeBlogSlug, setActiveBlogSlug] = useState<string>('');
-  const [activeCategory, setActiveCategory] = useState<string>('');
+  // Initialize route synchronously from window.location so direct links & refreshes render immediately
+  const [routeState, setRouteState] = useState<RouteState>(() => {
+    if (typeof window !== 'undefined') {
+      return resolvePathToState(window.location.pathname);
+    }
+    return {
+      page: 'home',
+      productSlug: '',
+      blogSlug: '',
+      categorySlug: '',
+      faqView: false,
+      canonicalPath: '/',
+    };
+  });
 
   // UI Modal States
   const [isCartOpen, setIsCartOpen] = useState<boolean>(false);
@@ -65,50 +79,22 @@ export default function App() {
   const [currency, setCurrency] = useState<string>('AUD');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // URL Path to State Resolver
-  const resolvePathToState = (pathname: string) => {
-    const clean = pathname.split('?')[0].replace(/\/+$/, '') || '/';
-    if (clean === '/') return { page: 'home' as PageId };
-    if (clean === '/shop') return { page: 'shop' as PageId };
-    if (clean.startsWith('/shop/')) {
-      const cat = clean.replace('/shop/', '');
-      return { page: 'shop' as PageId, category: cat };
-    }
-    if (clean.startsWith('/product/')) {
-      const pSlug = clean.replace('/product/', '');
-      return { page: 'product' as PageId, productSlug: pSlug };
-    }
-    if (clean === '/blog') return { page: 'blog' as PageId };
-    if (clean.startsWith('/blog/')) {
-      const bSlug = clean.replace('/blog/', '');
-      return { page: 'blog' as PageId, blogSlug: bSlug };
-    }
-    if (clean === '/faq') return { page: 'rba-guidelines' as PageId };
-    if (clean === '/about') return { page: 'about' as PageId };
-    if (clean === '/terms') return { page: 'terms' as PageId };
-    if (clean === '/privacy') return { page: 'privacy' as PageId };
-    if (clean === '/contact') return { page: 'contact' as PageId };
-    if (clean === '/full-stacks') return { page: 'full-stacks' as PageId };
-    if (clean === '/rba-guidelines') return { page: 'rba-guidelines' as PageId };
-    if (clean === '/bulk-studio') return { page: 'bulk-studio' as PageId };
-    if (clean === '/studio-portal') return { page: 'studio-portal' as PageId };
-    return { page: 'home' as PageId };
-  };
-
-  // Sync client state with browser URL & history
+  // Sync browser Back/Forward navigation with client route state
   useEffect(() => {
     const syncWithLocation = () => {
-      const parsed = resolvePathToState(window.location.pathname);
-      setCurrentPage(parsed.page);
-      if (parsed.productSlug) setActiveProductSlug(parsed.productSlug);
-      if (parsed.blogSlug) setActiveBlogSlug(parsed.blogSlug);
-      if (parsed.category) setActiveCategory(parsed.category);
+      const nextRoute = resolvePathToState(window.location.pathname);
+      setRouteState(nextRoute);
+      setQuickViewProduct(null);
     };
 
-    syncWithLocation();
     window.addEventListener('popstate', syncWithLocation);
     return () => window.removeEventListener('popstate', syncWithLocation);
   }, []);
+
+  // Keep document title, meta description, and canonical link synced with active route
+  useEffect(() => {
+    syncDocumentMeta(routeState);
+  }, [routeState]);
 
   // Toast helper
   const showToast = (msg: string) => {
@@ -131,35 +117,48 @@ export default function App() {
     });
   }, [searchQuery]);
 
-  // Page Navigation Handler with clean URL pushState
-  const handleNavigatePage = (page: PageId, slug?: string) => {
+  // Page Navigation Handler with clean URL pushState and history sync
+  const handleNavigatePage = (page: PageId, slug?: string, hash?: string) => {
     let targetPath = PAGE_ROUTES[page] || `/${page}`;
+
     if (page === 'product' && slug) {
       targetPath = `/product/${slug}`;
-      setActiveProductSlug(slug);
     } else if (page === 'blog' && slug) {
       targetPath = `/blog/${slug}`;
-      setActiveBlogSlug(slug);
     } else if (page === 'shop' && slug) {
       targetPath = `/shop/${slug}`;
-      setActiveCategory(slug);
+    } else if (page === 'rba-guidelines' && slug === 'faq') {
+      targetPath = '/faq';
     }
 
-    if (window.location.pathname !== targetPath) {
-      window.history.pushState(null, '', targetPath);
+    const normalizedHash = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : '';
+    const targetFullUrl = `${targetPath}${normalizedHash}`;
+    const currentFullUrl = `${window.location.pathname}${window.location.hash}`;
+
+    if (currentFullUrl !== targetFullUrl) {
+      window.history.pushState({ path: targetFullUrl }, '', targetFullUrl);
     }
 
-    setCurrentPage(page);
+    const nextRoute = resolvePathToState(targetPath);
+    setRouteState(nextRoute);
+    setQuickViewProduct(null);
+
+    if (normalizedHash) {
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    }
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   // Currently viewed product for dedicated product page
   const selectedProduct = useMemo(() => {
-    if (activeProductSlug) {
-      return PRODUCTS.find((p) => p.slug === activeProductSlug) || PRODUCTS[0];
-    }
-    return PRODUCTS[0];
-  }, [activeProductSlug]);
+    if (!routeState.productSlug) return null;
+    return (
+      PRODUCTS.find(
+        (p) => p.slug === routeState.productSlug || p.id === routeState.productSlug
+      ) || null
+    );
+  }, [routeState.productSlug]);
 
   // Cart Handlers
   const handleAddToCart = (
@@ -224,8 +223,9 @@ export default function App() {
     setIsCartOpen(true);
   };
 
+  // Navigate directly to unique product URL when selecting from search results
   const handleSelectProductFromSearch = (product: Product) => {
-    setQuickViewProduct(product);
+    handleNavigatePage('product', product.slug || product.id);
   };
 
   return (
@@ -247,30 +247,30 @@ export default function App() {
         onSearchChange={setSearchQuery}
         searchResults={searchResults}
         onSelectProduct={handleSelectProductFromSearch}
-        currentPage={currentPage}
+        currentPage={routeState.page}
         onNavigatePage={handleNavigatePage}
       />
 
       {/* Main Multi-Page Content Switching */}
       <main className="flex-1">
-        {currentPage === 'home' && (
+        {routeState.page === 'home' && (
           <HomePage
             onNavigate={handleNavigatePage}
             onAddToCart={handleAddToCart}
             onQuickView={setQuickViewProduct}
-            onAddBulkToCart={handleAddBulkToCart}
           />
         )}
 
-        {currentPage === 'shop' && (
+        {routeState.page === 'shop' && (
           <ShopAllPage
             onAddToCart={handleAddToCart}
             onQuickView={setQuickViewProduct}
             onNavigate={handleNavigatePage}
+            initialFilter={routeState.categorySlug || null}
           />
         )}
 
-        {currentPage === 'full-stacks' && (
+        {routeState.page === 'full-stacks' && (
           <FullStacksPage
             onAddToCart={handleAddToCart}
             onQuickView={setQuickViewProduct}
@@ -278,50 +278,50 @@ export default function App() {
           />
         )}
 
-        {currentPage === 'rba-guidelines' && (
+        {routeState.page === 'rba-guidelines' && (
           <RbaGuidelinesPage
             onNavigate={handleNavigatePage}
           />
         )}
 
-        {currentPage === 'bulk-studio' && (
+        {routeState.page === 'bulk-studio' && (
           <BulkStudioOrdersPage
             onNavigate={handleNavigatePage}
             onAddBulkToCart={handleAddBulkToCart}
           />
         )}
 
-        {currentPage === 'studio-portal' && (
+        {routeState.page === 'studio-portal' && (
           <StudioPortalPage
             onNavigate={handleNavigatePage}
           />
         )}
 
-        {currentPage === 'about' && (
+        {routeState.page === 'about' && (
           <AboutPage
             onNavigate={handleNavigatePage}
           />
         )}
 
-        {currentPage === 'terms' && (
+        {routeState.page === 'terms' && (
           <TermsPage
             onNavigate={handleNavigatePage}
           />
         )}
 
-        {currentPage === 'privacy' && (
+        {routeState.page === 'privacy' && (
           <PrivacyPolicyPage
             onNavigate={handleNavigatePage}
           />
         )}
 
-        {currentPage === 'contact' && (
+        {routeState.page === 'contact' && (
           <ContactPage
             onNavigate={handleNavigatePage}
           />
         )}
 
-        {currentPage === 'product' && selectedProduct && (
+        {routeState.page === 'product' && selectedProduct && (
           <ProductDetailPage
             product={selectedProduct}
             onAddToCart={handleAddToCart}
@@ -329,11 +329,47 @@ export default function App() {
           />
         )}
 
-        {currentPage === 'blog' && (
+        {routeState.page === 'blog' && (
           <BlogPage
-            currentSlug={activeBlogSlug}
+            currentSlug={routeState.blogSlug}
             onNavigate={handleNavigatePage}
           />
+        )}
+
+        {routeState.page === 'not-found' && (
+          <div className="max-w-3xl mx-auto px-4 py-20 text-center space-y-6">
+            <div className="text-6xl font-black font-mono text-amber-400">404</div>
+            <h1 className="text-2xl sm:text-3xl font-black text-white font-mono">
+              Page or Prop Banknote Not Found
+            </h1>
+            <p className="text-sm text-neutral-400 max-w-lg mx-auto">
+              The URL you requested does not match an active catalog product or studio guide. Browse our full catalog or return home.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <a
+                href="/shop"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavigatePage('shop');
+                }}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-neutral-950 font-mono font-bold text-xs uppercase"
+              >
+                <ShoppingBag className="w-4 h-4" />
+                <span>Browse All Prop Cash</span>
+              </a>
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNavigatePage('home');
+                }}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white font-mono font-bold text-xs uppercase"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>Return Home</span>
+              </a>
+            </div>
+          </div>
         )}
       </main>
 
@@ -366,6 +402,7 @@ export default function App() {
         product={quickViewProduct}
         onClose={() => setQuickViewProduct(null)}
         onAddToCart={handleAddToCart}
+        onViewFullPage={(p) => handleNavigatePage('product', p.slug || p.id)}
       />
 
       {/* Interactive Australian Checkout Flow Modal */}

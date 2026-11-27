@@ -14,16 +14,20 @@ import {
   Info
 } from 'lucide-react';
 
+import { isModifiedClick } from '../utils/router';
+
 interface QuickViewModalProps {
   product: Product | null;
   onClose: () => void;
   onAddToCart: (product: Product, stackSize: StackSize, count: number, price: number) => void;
+  onViewFullPage?: (product: Product) => void;
 }
 
 export const QuickViewModal: React.FC<QuickViewModalProps> = ({
   product,
   onClose,
   onAddToCart,
+  onViewFullPage,
 }) => {
   if (!product) return null;
 
@@ -280,9 +284,25 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
               </span>
               <span className="text-xs font-mono text-neutral-400">AUD Inc. GST</span>
             </div>
-            <span className="text-[11px] text-emerald-400 font-mono">
-              In Stock • Dispatches from Sydney
-            </span>
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-[11px] text-emerald-400 font-mono">
+                In Stock • Dispatches from Melbourne
+              </span>
+              {onViewFullPage && (
+                <a
+                  href={`/product/${product.slug || product.id}`}
+                  onClick={(e) => {
+                    if (isModifiedClick(e)) return;
+                    e.preventDefault();
+                    onClose();
+                    onViewFullPage(product);
+                  }}
+                  className="text-[11px] font-mono font-bold text-amber-400 hover:underline"
+                >
+                  Open Full Product Page &rarr;
+                </a>
+              )}
+            </div>
           </div>
 
           <button

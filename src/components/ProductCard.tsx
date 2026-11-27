@@ -12,16 +12,20 @@ import {
   Info
 } from 'lucide-react';
 
+import { isModifiedClick } from '../utils/router';
+
 interface ProductCardProps {
   product: Product;
   onAddToCart: (product: Product, stackSize: StackSize, count: number, price: number) => void;
   onQuickView: (product: Product) => void;
+  onSelectProduct?: (product: Product) => void;
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({
   product,
   onAddToCart,
   onQuickView,
+  onSelectProduct,
 }) => {
   const [selectedSize, setSelectedSize] = useState<StackSize>('50');
   const [isAdded, setIsAdded] = useState(false);
@@ -75,10 +79,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       {/* Visual Banknote Representation / Scraped Product Image */}
       <div className="px-4 py-3 relative">
         <a
-          href={`/product/${product.slug}`}
+          href={`/product/${product.slug || product.id}`}
           onClick={(e) => {
+            if (isModifiedClick(e)) return;
             e.preventDefault();
-            onQuickView(product);
+            if (onSelectProduct) {
+              onSelectProduct(product);
+            } else {
+              onQuickView(product);
+            }
           }}
           className="block cursor-pointer group-hover:scale-[1.02] transition-transform duration-300 relative rounded-xl overflow-hidden"
           aria-label={`View 4K details for ${product.name}`}
@@ -111,7 +120,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity rounded-xl flex items-center justify-center gap-2 backdrop-blur-xs">
             <span className="px-3 py-1.5 rounded-lg bg-neutral-900/90 text-amber-400 text-xs font-mono font-bold flex items-center gap-1.5 border border-amber-500/40 shadow-xl">
               <Eye className="w-3.5 h-3.5" />
-              <span>Inspect 4K Details</span>
+              <span>View Product Page</span>
             </span>
           </div>
         </a>
@@ -152,10 +161,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <div>
           <h3 className="text-base sm:text-lg font-bold text-white group-hover:text-amber-300 transition-colors leading-snug">
             <a
-              href={`/product/${product.slug}`}
+              href={`/product/${product.slug || product.id}`}
               onClick={(e) => {
+                if (isModifiedClick(e)) return;
                 e.preventDefault();
-                onQuickView(product);
+                if (onSelectProduct) {
+                  onSelectProduct(product);
+                } else {
+                  onQuickView(product);
+                }
               }}
             >
               {product.name}

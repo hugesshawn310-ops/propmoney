@@ -1,6 +1,7 @@
 import React from 'react';
 import { ChevronRight, Home } from 'lucide-react';
 import { PageId } from '../types';
+import { isModifiedClick } from '../utils/router';
 
 export const PAGE_ROUTES: Record<PageId, string> = {
   home: '/',
@@ -15,10 +16,11 @@ export const PAGE_ROUTES: Record<PageId, string> = {
   'studio-portal': '/studio-portal',
   blog: '/blog',
   product: '/shop',
+  'not-found': '/',
 };
 
 interface BreadcrumbsProps {
-  items: { label: string; page?: PageId; href?: string }[];
+  items: { label: string; page?: PageId; slug?: string; href?: string }[];
   onNavigate: (page: PageId, slug?: string) => void;
 }
 
@@ -28,6 +30,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, onNavigate }) =
       <a
         href="/"
         onClick={(e) => {
+          if (isModifiedClick(e)) return;
           e.preventDefault();
           onNavigate('home');
         }}
@@ -39,21 +42,28 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, onNavigate }) =
 
       {items.map((item, index) => {
         const isLast = index === items.length - 1;
-        const targetHref = item.href || (item.page ? PAGE_ROUTES[item.page] : undefined);
+        const derivedHref =
+          item.href ||
+          (item.page === 'shop' && item.slug
+            ? `/shop/${item.slug}`
+            : item.page
+            ? PAGE_ROUTES[item.page]
+            : undefined);
 
         return (
           <React.Fragment key={index}>
             <ChevronRight className="w-3 h-3 text-neutral-600 shrink-0" />
-            {isLast || !targetHref ? (
+            {isLast || !derivedHref ? (
               <span className="text-amber-400 font-semibold truncate shrink-0">
                 {item.label}
               </span>
             ) : (
               <a
-                href={targetHref}
+                href={derivedHref}
                 onClick={(e) => {
+                  if (isModifiedClick(e)) return;
                   e.preventDefault();
-                  if (item.page) onNavigate(item.page);
+                  if (item.page) onNavigate(item.page, item.slug);
                 }}
                 className="text-neutral-400 hover:text-amber-400 transition-colors truncate shrink-0"
               >

@@ -14,10 +14,12 @@ import {
 import { PageId } from '../types';
 import { sendNewsletterSubscription, buildMailtoHref } from '../services/emailService';
 
+import { isModifiedClick } from '../utils/router';
+
 interface FooterProps {
   onCityClick?: (city: string) => void;
   onOpenCompliance?: () => void;
-  onNavigatePage?: (page: PageId) => void;
+  onNavigatePage?: (page: PageId, slug?: string, hash?: string) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onCityClick, onOpenCompliance, onNavigatePage }) => {
@@ -26,10 +28,11 @@ export const Footer: React.FC<FooterProps> = ({ onCityClick, onOpenCompliance, o
   const [newsletterError, setNewsletterError] = useState<string | null>(null);
   const [isSubmittingNewsletter, setIsSubmittingNewsletter] = useState(false);
 
-  const handleNav = (e: React.MouseEvent, page: PageId) => {
+  const handleNav = (e: React.MouseEvent, page: PageId, slug?: string, hash?: string) => {
+    if (isModifiedClick(e)) return;
     e.preventDefault();
     if (onNavigatePage) {
-      onNavigatePage(page);
+      onNavigatePage(page, slug, hash);
     }
   };
 
@@ -186,10 +189,10 @@ export const Footer: React.FC<FooterProps> = ({ onCityClick, onOpenCompliance, o
               Prop Banknote Collections
             </h4>
             <ul className="space-y-2 text-xs">
-              <li><a href="/shop/australian-dollar" onClick={(e) => handleNav(e, 'shop')} className="hover:text-amber-400 transition-colors text-left block">Australian Dollars (AUD Stacks)</a></li>
-              <li><a href="/shop/us-dollar" onClick={(e) => handleNav(e, 'shop')} className="hover:text-amber-400 transition-colors text-left block">US Dollars (USD Greenbacks)</a></li>
-              <li><a href="/shop/british-pound" onClick={(e) => handleNav(e, 'shop')} className="hover:text-amber-400 transition-colors text-left block">British Pounds (GBP Series)</a></li>
-              <li><a href="/shop/euro" onClick={(e) => handleNav(e, 'shop')} className="hover:text-amber-400 transition-colors text-left block">Euros (EUR Theatrical Notes)</a></li>
+              <li><a href="/shop/australian-dollar" onClick={(e) => handleNav(e, 'shop', 'australian-dollar')} className="hover:text-amber-400 transition-colors text-left block">Australian Dollars (AUD Stacks)</a></li>
+              <li><a href="/shop/us-dollar" onClick={(e) => handleNav(e, 'shop', 'us-dollar')} className="hover:text-amber-400 transition-colors text-left block">US Dollars (USD Greenbacks)</a></li>
+              <li><a href="/shop/british-pound" onClick={(e) => handleNav(e, 'shop', 'british-pound')} className="hover:text-amber-400 transition-colors text-left block">British Pounds (GBP Series)</a></li>
+              <li><a href="/shop/euro" onClick={(e) => handleNav(e, 'shop', 'euro')} className="hover:text-amber-400 transition-colors text-left block">Euros (EUR Theatrical Notes)</a></li>
               <li><a href="/full-stacks" onClick={(e) => handleNav(e, 'full-stacks')} className="hover:text-amber-400 transition-colors text-left block">Full 100-Note Strapped Bricks</a></li>
               <li><a href="/bulk-studio" onClick={(e) => handleNav(e, 'bulk-studio')} className="hover:text-amber-400 transition-colors text-left block">Bulk Studio Orders (B2B Tiers)</a></li>
             </ul>
@@ -231,7 +234,7 @@ export const Footer: React.FC<FooterProps> = ({ onCityClick, onOpenCompliance, o
             <ul className="space-y-2 text-xs">
               <li><a href="/about" onClick={(e) => handleNav(e, 'about')} className="hover:text-amber-400 transition-colors text-left block">About Us</a></li>
               <li><a href="/contact" onClick={(e) => handleNav(e, 'contact')} className="hover:text-amber-400 transition-colors text-left block">Contact Us</a></li>
-              <li><a href="/faq" onClick={(e) => handleNav(e, 'rba-guidelines')} className="hover:text-amber-400 transition-colors text-left block">Frequently Asked Questions (FAQ)</a></li>
+              <li><a href="/faq" onClick={(e) => handleNav(e, 'rba-guidelines', 'faq')} className="hover:text-amber-400 transition-colors text-left block">Frequently Asked Questions (FAQ)</a></li>
               <li><a href="/blog" onClick={(e) => handleNav(e, 'blog')} className="hover:text-amber-400 transition-colors text-left block">Cinematography &amp; Prop Guides</a></li>
               <li><a href="/terms" onClick={(e) => handleNav(e, 'terms')} className="hover:text-amber-400 transition-colors text-left block">Terms &amp; Conditions</a></li>
               <li><a href="/privacy" onClick={(e) => handleNav(e, 'privacy')} className="hover:text-amber-400 transition-colors text-left block">Privacy Policy</a></li>
@@ -241,7 +244,7 @@ export const Footer: React.FC<FooterProps> = ({ onCityClick, onOpenCompliance, o
                   <span>RBA Legal Guidelines</span>
                 </a>
               </li>
-              <li><a href="/studio-portal#tracking" onClick={(e) => handleNav(e, 'studio-portal')} className="hover:text-amber-400 transition-colors text-left block">Track Order &amp; Express Shipping</a></li>
+              <li><a href="/studio-portal#tracking" onClick={(e) => handleNav(e, 'studio-portal', undefined, '#tracking')} className="hover:text-amber-400 transition-colors text-left block">Track Order &amp; Express Shipping</a></li>
             </ul>
           </div>
 

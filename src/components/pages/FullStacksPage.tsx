@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 
 interface FullStacksPageProps {
-  onNavigate: (page: PageId) => void;
+  onNavigate: (page: PageId, slug?: string) => void;
   onAddToCart: (product: Product, stackSize: StackSize, count: number, price: number) => void;
   onQuickView: (product: Product) => void;
 }
@@ -219,6 +219,7 @@ export const FullStacksPage: React.FC<FullStacksPageProps> = ({
               product={product}
               onAddToCart={onAddToCart}
               onQuickView={onQuickView}
+              onSelectProduct={(p) => onNavigate('product', p.slug || p.id)}
             />
           ))}
         </div>

@@ -129,7 +129,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/aud-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/10-aud-prop-notes-stack.jpg</image:loc>
       <image:title>$10 AUD Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -139,7 +139,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/aud-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/20-aud-prop-notes-stack.jpg</image:loc>
       <image:title>$20 AUD Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -149,7 +149,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/aud-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/50-aud-prop-notes-stack.jpg</image:loc>
       <image:title>$50 AUD Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -159,8 +159,8 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/aud-prop-notes.jpg</image:loc>
-      <image:title>$10 AUD Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/100-aud-prop-notes-stack.jpg</image:loc>
+      <image:title>$100 AUD Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
   <url>
@@ -169,7 +169,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/usd-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/100-usd-prop-notes-stack.jpg</image:loc>
       <image:title>$100 USD Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -179,7 +179,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/usd-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/50-usd-prop-notes-stack.jpg</image:loc>
       <image:title>$50 USD Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -189,7 +189,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/usd-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/20-usd-prop-notes-stack.jpg</image:loc>
       <image:title>$20 USD Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -199,7 +199,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/usd-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/10-usd-prop-notes-stack.jpg</image:loc>
       <image:title>$10 USD Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -209,7 +209,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/usd-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/5-usd-prop-notes-stack.jpg</image:loc>
       <image:title>$5 USD Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -219,7 +219,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/gbp-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/50-british-pound-series-prop-notes.jpg</image:loc>
       <image:title>£50 GBP Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -229,7 +229,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/gbp-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/20-british-pound-prop-notes.jpg</image:loc>
       <image:title>£20 GBP Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -239,7 +239,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/gbp-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/10-british-pound-prop-notes.jpg</image:loc>
       <image:title>£10 GBP Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -249,7 +249,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/gbp-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/5-gbp-prop-notes-stack.jpg</image:loc>
       <image:title>£5 GBP Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -259,7 +259,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/eur-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/500-euro-series-prop-notes.jpg</image:loc>
       <image:title>€500 EUR Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -269,7 +269,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/eur-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/200-euro-series-prop-notes.jpg</image:loc>
       <image:title>€200 EUR Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -279,7 +279,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/eur-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/100-euro-series-prop-notes.jpg</image:loc>
       <image:title>€100 EUR Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -289,7 +289,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/eur-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/50-euro-series-prop-notes.jpg</image:loc>
       <image:title>€50 EUR Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -299,7 +299,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/eur-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/20-euro-series-prop-notes.jpg</image:loc>
       <image:title>€20 EUR Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -309,7 +309,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/eur-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/10-euro-series-prop-notes.jpg</image:loc>
       <image:title>€10 EUR Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -319,7 +319,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/eur-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/5-euro-series-prop-notes.jpg</image:loc>
       <image:title>€5 EUR Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -329,7 +329,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/cad-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/5-cad-prop-notes-stack.jpg</image:loc>
       <image:title>C$5 CAD Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -339,7 +339,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/cad-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/10-cad-prop-notes-stack.jpg</image:loc>
       <image:title>C$10 CAD Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -349,7 +349,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/cad-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/20-cad-prop-notes-stack.jpg</image:loc>
       <image:title>C$20 CAD Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -359,7 +359,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/cad-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/50-cad-prop-notes-stack.jpg</image:loc>
       <image:title>C$50 CAD Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
@@ -369,7 +369,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/cad-prop-notes.jpg</image:loc>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/100-cad-prop-notes-stack.jpg</image:loc>
       <image:title>C$100 CAD Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
     </image:image>
   </url>

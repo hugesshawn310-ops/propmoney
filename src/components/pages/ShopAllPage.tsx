@@ -15,12 +15,20 @@ import {
   X
 } from 'lucide-react';
 
+import { useEffect } from 'react';
+import { CATEGORY_SLUG_TO_CODE, CURRENCY_TO_CATEGORY_SLUG, isModifiedClick } from '../../utils/router';
+
 interface ShopAllPageProps {
-  onNavigate: (page: PageId) => void;
+  onNavigate: (page: PageId, slug?: string) => void;
   onAddToCart: (product: Product, stackSize: StackSize, count: number, price: number) => void;
   onQuickView: (product: Product) => void;
   initialFilter?: string | null;
 }
+
+const normalizeCategoryFilter = (val?: string | null): string => {
+  if (!val) return 'all';
+  return CATEGORY_SLUG_TO_CODE[val] || val;
+};
 
 export const ShopAllPage: React.FC<ShopAllPageProps> = ({
   onNavigate,
@@ -28,17 +36,21 @@ export const ShopAllPage: React.FC<ShopAllPageProps> = ({
   onQuickView,
   initialFilter,
 }) => {
-  const [selectedCategory, setSelectedCategory] = useState<string>(initialFilter || 'all');
+  const [selectedCategory, setSelectedCategory] = useState<string>(() => normalizeCategoryFilter(initialFilter));
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc' | 'rating'>('featured');
   const [pageSearch, setPageSearch] = useState<string>('');
 
+  useEffect(() => {
+    setSelectedCategory(normalizeCategoryFilter(initialFilter));
+  }, [initialFilter]);
+
   const filterTabs = [
-    { id: 'all', label: 'All Products (25)', href: '/shop' },
-    { id: 'AUD', label: 'Australian Dollars', href: '/shop/australian-dollar' },
-    { id: 'USD', label: 'US Dollars', href: '/shop/us-dollar' },
-    { id: 'GBP', label: 'British Pounds', href: '/shop/british-pound' },
-    { id: 'EUR', label: 'Euro', href: '/shop/euro' },
-    { id: 'CAD', label: 'Canadian Dollars', href: '/shop/canadian-dollar' },
+    { id: 'all', label: 'All Products (25)', slug: '', href: '/shop' },
+    { id: 'AUD', label: 'Australian Dollars', slug: 'australian-dollar', href: '/shop/australian-dollar' },
+    { id: 'USD', label: 'US Dollars', slug: 'us-dollar', href: '/shop/us-dollar' },
+    { id: 'GBP', label: 'British Pounds', slug: 'british-pound', href: '/shop/british-pound' },
+    { id: 'EUR', label: 'Euro', slug: 'euro', href: '/shop/euro' },
+    { id: 'CAD', label: 'Canadian Dollars', slug: 'canadian-dollar', href: '/shop/canadian-dollar' },
   ];
 
   const filteredProducts = useMemo(() => {
@@ -76,11 +88,17 @@ export const ShopAllPage: React.FC<ShopAllPageProps> = ({
     return list;
   }, [selectedCategory, pageSearch, sortBy]);
 
+  const activeTabInfo = filterTabs.find((t) => t.id === selectedCategory);
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       {/* Breadcrumbs */}
       <Breadcrumbs
-        items={[{ label: 'Shop All Prop Currency' }]}
+        items={
+          activeTabInfo && activeTabInfo.id !== 'all'
+            ? [{ label: 'Shop All Prop Currency', page: 'shop' }, { label: activeTabInfo.label }]
+            : [{ label: 'Shop All Prop Currency' }]
+        }
         onNavigate={onNavigate}
       />
 
@@ -107,13 +125,10 @@ export const ShopAllPage: React.FC<ShopAllPageProps> = ({
               key={tab.id}
               href={tab.href}
               onClick={(e) => {
+                if (isModifiedClick(e)) return;
                 e.preventDefault();
                 setSelectedCategory(tab.id);
-                if (tab.id === 'all') {
-                  window.history.pushState(null, '', '/shop');
-                } else {
-                  window.history.pushState(null, '', tab.href);
-                }
+                onNavigate('shop', tab.slug || undefined);
               }}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 selectedCategory === tab.id
@@ -191,6 +206,7 @@ export const ShopAllPage: React.FC<ShopAllPageProps> = ({
               product={product}
               onAddToCart={onAddToCart}
               onQuickView={onQuickView}
+              onSelectProduct={(p) => onNavigate('product', p.slug || p.id)}
             />
           ))}
         </div>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Breadcrumbs } from '../Breadcrumbs';
 import { PageId } from '../../types';
 import { sendConciergeInquiry, buildMailtoHref } from '../../services/emailService';
@@ -21,20 +21,32 @@ interface StudioPortalPageProps {
   onNavigate: (page: PageId) => void;
 }
 
-export const StudioPortalPage: React.FC<StudioPortalPageProps> = ({ onNavigate }) => {
-  const [activeTab, setActiveTab] = useState<'invoice' | 'tracking' | 'concierge'>(() => {
-    if (typeof window !== 'undefined') {
-      const hash = window.location.hash.toLowerCase();
-      const params = new URLSearchParams(window.location.search);
-      if (hash.includes('track') || params.get('tab') === 'tracking' || params.get('tab') === 'track') {
-        return 'tracking';
-      }
-      if (hash.includes('concierge') || params.get('tab') === 'concierge') {
-        return 'concierge';
-      }
+const resolveStudioTabFromLocation = (): 'invoice' | 'tracking' | 'concierge' => {
+  if (typeof window !== 'undefined') {
+    const hash = window.location.hash.toLowerCase();
+    const params = new URLSearchParams(window.location.search);
+    if (hash.includes('track') || params.get('tab') === 'tracking' || params.get('tab') === 'track') {
+      return 'tracking';
     }
-    return 'invoice';
-  });
+    if (hash.includes('concierge') || params.get('tab') === 'concierge') {
+      return 'concierge';
+    }
+  }
+  return 'invoice';
+};
+
+export const StudioPortalPage: React.FC<StudioPortalPageProps> = ({ onNavigate }) => {
+  const [activeTab, setActiveTab] = useState<'invoice' | 'tracking' | 'concierge'>(resolveStudioTabFromLocation);
+
+  useEffect(() => {
+    const handleHashSync = () => setActiveTab(resolveStudioTabFromLocation());
+    window.addEventListener('hashchange', handleHashSync);
+    window.addEventListener('popstate', handleHashSync);
+    return () => {
+      window.removeEventListener('hashchange', handleHashSync);
+      window.removeEventListener('popstate', handleHashSync);
+    };
+  }, []);
   const [abnInput, setAbnInput] = useState('74 123 456 789');
   const [orderNumber, setOrderNumber] = useState('APC-92418-SYD');
   const [searched, setSearched] = useState(false);
