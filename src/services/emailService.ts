@@ -1,3 +1,10 @@
+export interface EmailActionResult {
+  success: boolean;
+  message?: string;
+  error?: string;
+  code?: string;
+}
+
 export interface OrderEmailData {
   orderNumber: string;
   customer: {
@@ -53,6 +60,7 @@ export interface InquiryEmailData {
   email: string;
   phone?: string;
   message: string;
+  subject?: string;
 }
 
 export interface ConciergeEmailData {
@@ -62,90 +70,79 @@ export interface ConciergeEmailData {
   requirements: string;
 }
 
-export async function sendOrderConfirmation(data: OrderEmailData) {
+export const SUPPORT_EMAIL = 'sales@propmoneyaustralia.com.au';
+
+export function buildMailtoHref(subject: string, body: string): string {
+  return `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+async function postEmailApi(payload: Record<string, unknown>): Promise<EmailActionResult> {
   try {
     const res = await fetch('/api/send-email', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        formType: 'order',
-        orderNumber: data.orderNumber,
-        customer: data.customer,
-        items: data.items,
-        pricing: data.pricing,
-      }),
+      body: JSON.stringify(payload),
     });
-    return await res.json();
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data?.success) {
+      return { success: true, message: data.message };
+    }
+    return {
+      success: false,
+      code: data?.code || 'EMAIL_FAILED',
+      error: data?.error || `Email service returned status ${res.status}.`,
+    };
   } catch (err: any) {
-    console.error('Failed to dispatch order email:', err);
-    return { success: false, error: err.message };
+    console.error('Failed to dispatch email:', err);
+    return {
+      success: false,
+      code: 'NETWORK_ERROR',
+      error: err?.message || 'Network error reaching email server.',
+    };
   }
 }
 
-export async function sendQuoteRequest(data: QuoteEmailData) {
-  try {
-    const res = await fetch('/api/send-email', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        formType: 'quote',
-        studioQuote: data,
-      }),
-    });
-    return await res.json();
-  } catch (err: any) {
-    console.error('Failed to dispatch quote email:', err);
-    return { success: false, error: err.message };
-  }
+export async function sendOrderConfirmation(data: OrderEmailData): Promise<EmailActionResult> {
+  return postEmailApi({
+    formType: 'order',
+    orderNumber: data.orderNumber,
+    customer: data.customer,
+    items: data.items,
+    pricing: data.pricing,
+  });
 }
 
-export async function sendStudioInquiry(data: InquiryEmailData) {
-  try {
-    const res = await fetch('/api/send-email', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        formType: 'inquiry',
-        inquiry: data,
-      }),
-    });
-    return await res.json();
-  } catch (err: any) {
-    console.error('Failed to dispatch studio inquiry:', err);
-    return { success: false, error: err.message };
-  }
+export async function sendQuoteRequest(data: QuoteEmailData): Promise<EmailActionResult> {
+  return postEmailApi({
+    formType: 'quote',
+    studioQuote: data,
+  });
 }
 
-export async function sendConciergeInquiry(data: ConciergeEmailData) {
-  try {
-    const res = await fetch('/api/send-email', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        formType: 'concierge',
-        concierge: data,
-      }),
-    });
-    return await res.json();
-  } catch (err: any) {
-    console.error('Failed to dispatch concierge inquiry:', err);
-    return { success: false, error: err.message };
-  }
+export async function sendStudioInquiry(data: InquiryEmailData): Promise<EmailActionResult> {
+  return postEmailApi({
+    formType: 'inquiry',
+    inquiry: data,
+  });
 }
 
-export async function sendNewsletterSubscription(email: string) {
-  try {
-    const res = await fetch('/api/send-email', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        formType: 'newsletter',
-        newsletter: { email },
-      }),
-    });
-    return await res.json();
-  } catch (err: any) {
-    console.error('Failed to dispatch newsletter subscription:', err);
-    return { success: false, error: err.message };
-  }
+export async function sendContactMessage(data: InquiryEmailData): Promise<EmailActionResult> {
+  return postEmailApi({
+    formType: 'contact',
+    inquiry: data,
+  });
+}
+
+export async function sendConciergeInquiry(data: ConciergeEmailData): Promise<EmailActionResult> {
+  return postEmailApi({
+    formType: 'concierge',
+    concierge: data,
+  });
+}
+
+export async function sendNewsletterSubscription(email: string): Promise<EmailActionResult> {
+  return postEmailApi({
+    formType: 'newsletter',
+    newsletter: { email },
+  });
 }

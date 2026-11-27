@@ -1,18 +1,16 @@
 import React, { useState } from 'react';
 import {
   X,
-  User,
   FileText,
   Building,
   Phone,
   Mail,
   CheckCircle,
-  HelpCircle,
-  Download,
   ShieldCheck,
-  Loader2
+  Loader2,
+  AlertTriangle
 } from 'lucide-react';
-import { sendStudioInquiry } from '../services/emailService';
+import { sendStudioInquiry, buildMailtoHref } from '../services/emailService';
 
 interface StudioPortalModalProps {
   isOpen: boolean;
@@ -20,31 +18,35 @@ interface StudioPortalModalProps {
 }
 
 export const StudioPortalModal: React.FC<StudioPortalModalProps> = ({ isOpen, onClose }) => {
-  if (!isOpen) return null;
-
   const [activeTab, setActiveTab] = useState<'support' | 'abn' | 'permits'>('support');
   const [inquirySent, setInquirySent] = useState(false);
+  const [inquiryError, setInquiryError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
 
+  if (!isOpen) return null;
+
   const handleInquirySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    try {
-      await sendStudioInquiry({
-        name,
-        email,
-        phone,
-        message,
-      });
-    } catch (err) {
-      console.error('Inquiry error:', err);
-    } finally {
-      setIsSubmitting(false);
+    setInquiryError(null);
+
+    const res = await sendStudioInquiry({
+      name,
+      email,
+      phone,
+      message,
+    });
+
+    setIsSubmitting(false);
+
+    if (res.success) {
       setInquirySent(true);
+    } else {
+      setInquiryError(res.error || 'Unable to send automatically. Use the direct email button below.');
     }
   };
 
@@ -150,6 +152,24 @@ export const StudioPortalModal: React.FC<StudioPortalModalProps> = ({ isOpen, on
                     placeholder="Scene details, rush deadline, Sydney/Melb courier requests..."
                     className="w-full bg-neutral-900 text-white px-3 py-2 rounded-lg border border-neutral-800 focus:border-amber-400 focus:outline-hidden"
                   />
+                  {inquiryError && (
+                    <div className="p-3 rounded-lg bg-amber-950/40 border border-amber-500/40 space-y-2 text-[11px] text-amber-200">
+                      <div className="flex items-start gap-2">
+                        <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                        <span>{inquiryError}</span>
+                      </div>
+                      <a
+                        href={buildMailtoHref(
+                          `[URGENT STUDIO INQUIRY] ${name || 'Production Request'}`,
+                          `Name: ${name}\nEmail: ${email}\nPhone: ${phone || 'N/A'}\n\nMessage:\n${message}`
+                        )}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        <span>Send via Email App</span>
+                      </a>
+                    </div>
+                  )}
                   <button
                     type="submit"
                     disabled={isSubmitting}

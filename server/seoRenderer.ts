@@ -612,7 +612,56 @@ export function resolveRouteSeo(pathname: string): RouteSeoData {
         },
         {
           '@type': 'FAQPage',
+          '@id': `${SITE_URL}/faq#faq`,
           mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Are AUS PROP CASH banknotes durable enough for extreme weather filming, rain machines, and wet sets?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes. Our cinema-grade prop banknotes are engineered on a resilient 110gsm synthetic cellulose-polymer hybrid substrate treated with moisture-resistant sizing and waterproof cinema inks. Unlike standard paper or cheap printouts, our prop notes will not dissolve, tear apart, or bleed pigment when exposed to simulated rain towers, outdoor precipitation, artificial squibs, sweat, or high-humidity tropical and coastal film sets. Props can be gently dried and reused across multiple takes.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'How do the prop banknotes hold up in high-heat desert environments and under intense studio lighting?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Our prop banknotes are thermally stable and UV-cured, engineered to endure harsh Australian outback heat exceeding 45°C and intense exposure to 10,000W+ HMI, tungsten, and LED studio lighting rigs. The specialized anti-glare matte coating prevents edge-curling, ink degradation, and specular flare on 4K and 8K digital cinema cameras.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'Can these prop banknotes withstand heavy stunt action, wind machines, and physical handling?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes. The hybrid fiber weave provides superior tensile and folding strength compared to standard paper. Notes can withstand repeated counting, fanning, duffel bag stuffing, explosion fallout scenes, and high-velocity wind machines without premature creasing or structural tearing, ensuring reliable durability for armorers and prop masters throughout demanding shoot days.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'Can production crews travel internationally or ship prop money overseas for global shoots?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes, international travel and overseas shipping are fully compliant when adhering to standard customs protocols. Every order includes an official Theatrical Clearance Certificate and Production Dossier referencing film prop exemptions and compliance with the Crimes (Currency) Act 1981. For flights or international freight, prop currency should be packed in production cases accompanied by the production call sheet and declared on customs manifests or an ATA Carnet as "Theatrical Requisites / Motion Picture Props - Non-Negotiable", not currency.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'Does AUS PROP CASH comply with international anti-counterfeiting laws outside Australia (such as US, UK, EU, and NZ)?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes. Our international replica designs (including AUD, USD, GBP, EUR, and CAD) are meticulously designed in strict accordance with major central bank reproduction regulations, including the US Secret Service Counterfeit Prevention Act, Bank of England guidelines, European Central Bank Decision ECB/2013/10, and Reserve Bank of New Zealand standards. All bills incorporate indelible "FOR MOTION PICTURE USE ONLY" and "PROP SPECIMEN" disclaimers, scaled dimensional offsets, and omitted magnetic security features, ensuring lawful cross-border productions without legal ambiguity.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'What customs documentation is required when flying abroad or crossing borders with prop currency?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'When passing through airport security (TSA, Australian Border Force, or international customs checkpoints), productions should present our included signed Certificate of Theatrical Compliance alongside the production call sheet, art department equipment manifest, or ATA Carnet. Clearly declare the items as non-negotiable theatrical movie props. Because all notes display clear specimen markings and lack magnetic inks or genuine foil threads, border security can verify them swiftly.'
+              }
+            },
             {
               '@type': 'Question',
               name: 'Is prop money legal to buy and use in Australia?',
@@ -626,23 +675,7 @@ export function resolveRouteSeo(pathname: string): RouteSeoData {
               name: 'How fast is shipping across Australia (Sydney, Melbourne, Brisbane, Perth)?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'All studio orders placed before 2:00 PM AEST dispatch same day from our Sydney fulfillment warehouse via StarTrack Express or Australia Post Express.'
-              }
-            },
-            {
-              '@type': 'Question',
-              name: 'Can I travel on domestic flights with prop money?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Yes. When flying interstate (e.g. Qantas or Virgin between Sydney, Melbourne, and Brisbane), carry your prop cash accompanied by our signed Theatrical Compliance Certificate and your call sheet.'
-              }
-            },
-            {
-              '@type': 'Question',
-              name: 'Do these notes pass through automated banking or vending machines?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'No. They are engineered strictly as theatrical props without magnetic or infrared security inks, and will be immediately rejected by automated cash terminals.'
+                text: 'All studio orders placed before 2:00 PM AEST dispatch same day from our Melbourne logistics facility at 113 Parkes Road, Melbourne VIC 3000 via StarTrack Express or Australia Post Express.'
               }
             }
           ]
@@ -660,11 +693,53 @@ export function resolveRouteSeo(pathname: string): RouteSeoData {
   <header class="space-y-3">
     <h1 class="text-3xl sm:text-4xl font-black text-white font-mono">Frequently Asked Questions (FAQ)</h1>
     <p class="text-sm text-neutral-300">
-      Key information regarding legal compliance, dispatch timeframes, and production prop handling in Australia.
+      Key information regarding legal compliance, extreme weather film set durability, international customs border crossing, and Melbourne dispatch timeframes.
     </p>
   </header>
 
   <section class="space-y-4">
+    <article class="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-2">
+      <h2 class="text-base font-bold text-white font-mono">Are AUS PROP CASH banknotes durable enough for extreme weather filming, rain machines, and wet sets?</h2>
+      <p class="text-xs text-neutral-300 leading-relaxed">
+        Yes. Our cinema-grade prop banknotes are engineered on a resilient 110gsm synthetic cellulose-polymer hybrid substrate treated with moisture-resistant sizing and waterproof cinema inks. Unlike standard paper or cheap printouts, our prop notes will not dissolve, tear apart, or bleed pigment when exposed to simulated rain towers, outdoor precipitation, artificial squibs, sweat, or high-humidity tropical and coastal film sets. Props can be gently dried and reused across multiple takes.
+      </p>
+    </article>
+
+    <article class="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-2">
+      <h2 class="text-base font-bold text-white font-mono">How do the prop banknotes hold up in high-heat desert environments and under intense studio lighting?</h2>
+      <p class="text-xs text-neutral-300 leading-relaxed">
+        Our prop banknotes are thermally stable and UV-cured, engineered to endure harsh Australian outback heat exceeding 45°C and intense exposure to 10,000W+ HMI, tungsten, and LED studio lighting rigs. The specialized anti-glare matte coating prevents edge-curling, ink degradation, and specular flare on 4K and 8K digital cinema cameras.
+      </p>
+    </article>
+
+    <article class="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-2">
+      <h2 class="text-base font-bold text-white font-mono">Can these prop banknotes withstand heavy stunt action, wind machines, and physical handling?</h2>
+      <p class="text-xs text-neutral-300 leading-relaxed">
+        Yes. The hybrid fiber weave provides superior tensile and folding strength compared to standard paper. Notes can withstand repeated counting, fanning, duffel bag stuffing, explosion fallout scenes, and high-velocity wind machines without premature creasing or structural tearing, ensuring reliable durability for armorers and prop masters throughout demanding shoot days.
+      </p>
+    </article>
+
+    <article class="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-2">
+      <h2 class="text-base font-bold text-white font-mono">Can production crews travel internationally or ship prop money overseas for global shoots?</h2>
+      <p class="text-xs text-neutral-300 leading-relaxed">
+        Yes, international travel and overseas shipping are fully compliant when adhering to standard customs protocols. Every order includes an official Theatrical Clearance Certificate and Production Dossier referencing film prop exemptions and compliance with the Crimes (Currency) Act 1981. For flights or international freight, prop currency should be packed in production cases accompanied by the production call sheet and declared on customs manifests or an ATA Carnet as "Theatrical Requisites / Motion Picture Props - Non-Negotiable", not currency.
+      </p>
+    </article>
+
+    <article class="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-2">
+      <h2 class="text-base font-bold text-white font-mono">Does AUS PROP CASH comply with international anti-counterfeiting laws outside Australia (such as US, UK, EU, and NZ)?</h2>
+      <p class="text-xs text-neutral-300 leading-relaxed">
+        Yes. Our international replica designs (including AUD, USD, GBP, EUR, and CAD) are meticulously designed in strict accordance with major central bank reproduction regulations, including the US Secret Service Counterfeit Prevention Act, Bank of England guidelines, European Central Bank Decision ECB/2013/10, and Reserve Bank of New Zealand standards. All bills incorporate indelible "FOR MOTION PICTURE USE ONLY" and "PROP SPECIMEN" disclaimers, scaled dimensional offsets, and omitted magnetic security features.
+      </p>
+    </article>
+
+    <article class="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-2">
+      <h2 class="text-base font-bold text-white font-mono">What customs documentation is required when flying abroad or crossing borders with prop currency?</h2>
+      <p class="text-xs text-neutral-300 leading-relaxed">
+        When passing through airport security (TSA, Australian Border Force, or international customs checkpoints), productions should present our included signed Certificate of Theatrical Compliance alongside the production call sheet, art department equipment manifest, or ATA Carnet. Clearly declare the items as non-negotiable theatrical movie props. Because all notes display clear specimen markings and lack magnetic inks or genuine foil threads, border security can verify them swiftly.
+      </p>
+    </article>
+
     <article class="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-2">
       <h2 class="text-base font-bold text-white font-mono">Is prop money legal to buy and use in Australia?</h2>
       <p class="text-xs text-neutral-300 leading-relaxed">
@@ -675,21 +750,7 @@ export function resolveRouteSeo(pathname: string): RouteSeoData {
     <article class="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-2">
       <h2 class="text-base font-bold text-white font-mono">How fast is shipping across Australia?</h2>
       <p class="text-xs text-neutral-300 leading-relaxed">
-        All studio orders placed before 2:00 PM AEST dispatch same day from our Sydney fulfillment warehouse via StarTrack Express or Australia Post Express with trackable consignments.
-      </p>
-    </article>
-
-    <article class="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-2">
-      <h2 class="text-base font-bold text-white font-mono">Can I travel on domestic flights with prop money?</h2>
-      <p class="text-xs text-neutral-300 leading-relaxed">
-        Yes. Pack your theatrical currency with a copy of our included RBA Clearance Certificate and production call sheet for airport security.
-      </p>
-    </article>
-
-    <article class="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-2">
-      <h2 class="text-base font-bold text-white font-mono">Do these notes pass through automated banking or vending machines?</h2>
-      <p class="text-xs text-neutral-300 leading-relaxed">
-        No. They are non-negotiable artistic reproductions without magnetic or infrared security features. Attempting to use them as genuine legal tender is a federal criminal offence.
+        All studio orders placed before 2:00 PM AEST dispatch same day from our Melbourne logistics facility at 113 Parkes Road, Melbourne VIC 3000 via StarTrack Express or Australia Post Express with trackable consignments.
       </p>
     </article>
   </section>
@@ -1185,21 +1246,70 @@ export function resolveRouteSeo(pathname: string): RouteSeoData {
         },
         {
           '@type': 'FAQPage',
+          '@id': `${SITE_URL}/#faq`,
           mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'Are AUS PROP CASH banknotes durable enough for extreme weather filming, rain machines, and wet sets?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes. Our cinema-grade prop banknotes are engineered on a resilient 110gsm synthetic cellulose-polymer hybrid substrate treated with moisture-resistant sizing and waterproof cinema inks. Unlike standard paper or cheap printouts, our prop notes will not dissolve, tear apart, or bleed pigment when exposed to simulated rain towers, outdoor precipitation, artificial squibs, sweat, or high-humidity tropical and coastal film sets. Props can be gently dried and reused across multiple takes.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'How do the prop banknotes hold up in high-heat desert environments and under intense studio lighting?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Our prop banknotes are thermally stable and UV-cured, engineered to endure harsh Australian outback heat exceeding 45°C and intense exposure to 10,000W+ HMI, tungsten, and LED studio lighting rigs. The specialized anti-glare matte coating prevents edge-curling, ink degradation, and specular flare on 4K and 8K digital cinema cameras.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'Can these prop banknotes withstand heavy stunt action, wind machines, and physical handling?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes. The hybrid fiber weave provides superior tensile and folding strength compared to standard paper. Notes can withstand repeated counting, fanning, duffel bag stuffing, explosion fallout scenes, and high-velocity wind machines without premature creasing or structural tearing, ensuring reliable durability for armorers and prop masters throughout demanding shoot days.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'Can production crews travel internationally or ship prop money overseas for global shoots?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes, international travel and overseas shipping are fully compliant when adhering to standard customs protocols. Every order includes an official Theatrical Clearance Certificate and Production Dossier referencing film prop exemptions and compliance with the Crimes (Currency) Act 1981. For flights or international freight, prop currency should be packed in production cases accompanied by the production call sheet and declared on customs manifests or an ATA Carnet as "Theatrical Requisites / Motion Picture Props - Non-Negotiable", not currency.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'Does AUS PROP CASH comply with international anti-counterfeiting laws outside Australia (such as US, UK, EU, and NZ)?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes. Our international replica designs (including AUD, USD, GBP, EUR, and CAD) are meticulously designed in strict accordance with major central bank reproduction regulations, including the US Secret Service Counterfeit Prevention Act, Bank of England guidelines, European Central Bank Decision ECB/2013/10, and Reserve Bank of New Zealand standards. All bills incorporate indelible "FOR MOTION PICTURE USE ONLY" and "PROP SPECIMEN" disclaimers, scaled dimensional offsets, and omitted magnetic security features, ensuring lawful cross-border productions without legal ambiguity.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'What customs documentation is required when flying abroad or crossing borders with prop currency?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'When passing through airport security (TSA, Australian Border Force, or international customs checkpoints), productions should present our included signed Certificate of Theatrical Compliance alongside the production call sheet, art department equipment manifest, or ATA Carnet. Clearly declare the items as non-negotiable theatrical movie props. Because all notes display clear specimen markings and lack magnetic inks or genuine foil threads, border security can verify them swiftly.'
+              }
+            },
             {
               '@type': 'Question',
               name: 'Is prop money legal to buy and use in Australia?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Yes. AUS PROP CASH strictly complies with the Reserve Bank of Australia (RBA) guidelines and the Crimes (Currency) Act 1981 Section 22. All bills feature distinct "FOR MOTION PICTURE USE ONLY" and "PROP SPECIMEN" indicators, altered architectural features, and modified dimensions.'
+                text: 'Yes. AUS PROP CASH strictly complies with the Reserve Bank of Australia (RBA) guidelines and the Crimes (Currency) Act 1981 Section 22. All bills feature distinct "FOR MOTION PICTURE USE ONLY" and "PROP SPECIMEN" indicators, altered architectural features, and modified dimensions to ensure they cannot be confused with genuine Australian legal tender while remaining impeccably realistic on 4K camera.'
               }
             },
             {
               '@type': 'Question',
-              name: 'How fast is shipping across Australia?',
+              name: 'How fast is shipping across Australia (Sydney, Melbourne, Brisbane, Perth)?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'All studio orders placed before 2:00 PM AEST dispatch same day from our Sydney fulfillment warehouse via StarTrack Express or Australia Post Express.'
+                text: 'All studio orders placed before 2:00 PM AEST dispatch same day from our Melbourne logistics facility at 113 Parkes Road, Melbourne VIC 3000. Express StarTrack/AusPost arrives next business day to Melbourne, Sydney, and Brisbane metro, and 2-3 business days to Perth, Adelaide, and regional Australia. International express air freight is available worldwide.'
               }
             }
           ]
@@ -1268,7 +1378,7 @@ export function resolveRouteSeo(pathname: string): RouteSeoData {
   // 15. Default 404
   return {
     title: 'Page Not Found (404) | AUS PROP CASH',
-    description: 'The requested Australian prop money page could not be located. Explore our shop or contact our Sydney production desk.',
+    description: 'The requested Australian prop money page could not be located. Explore our shop or contact our Melbourne production desk.',
     canonicalUrl: `${SITE_URL}${cleanPath}`,
     ogType: 'website',
     ogImage: `${SITE_URL}/hero-fullscreen.jpg`,

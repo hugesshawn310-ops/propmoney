@@ -99,7 +99,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             </div>
             <div className="p-3 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-300">
               <Truck className="w-4 h-4 text-amber-400 mx-auto mb-1" />
-              <span>Same-Day Sydney Dispatch</span>
+              <span>Same-Day Melbourne Dispatch</span>
             </div>
             <div className="p-3 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-300">
               <Camera className="w-4 h-4 text-sky-400 mx-auto mb-1" />

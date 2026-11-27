@@ -118,7 +118,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({ onNavigate }) => {
             <span>Shipping, Express Dispatch & Risk of Loss</span>
           </h2>
           <p>
-            Orders placed prior to 2:00 PM AEST on standard business days are packed and dispatched same-day from our Sydney fulfillment facility. Deliveries are routed via Australia Post or StarTrack Express.
+            Orders placed prior to 2:00 PM AEST on standard business days are packed and dispatched same-day from our Melbourne fulfillment facility (113 Parkes Road, Melbourne VIC 3000). Deliveries are routed via Australia Post or StarTrack Express.
           </p>
           <p>
             While we guarantee prompt carrier dispatch, delivery transit times are estimates determined by the courier. Risk of loss passes to the purchaser upon courier carrier receipt. Tracking information is automatically provided to your registered studio email.

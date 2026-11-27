@@ -18,12 +18,23 @@ export function injectSeoIntoHtml(templateHtml: string, seo: RouteSeoData): stri
     html = html.replace('</head>', `  ${metaDescTag}\n</head>`);
   }
 
-  // 3. Replace or Inject <link rel="canonical">
-  const canonicalTag = `<link rel="canonical" href="${escapeHtml(seo.canonicalUrl)}" />`;
-  if (/<link\s+rel=["']canonical["'][\s\S]*?>/i.test(html)) {
-    html = html.replace(/<link\s+rel=["']canonical["'][\s\S]*?>/i, canonicalTag);
+  // 2b. Set <meta name="robots"> to noindex, nofollow on 404 pages
+  if (seo.statusCode === 404) {
+    const noindexTag = '<meta name="robots" content="noindex, nofollow" />';
+    if (/<meta\s+name=["']robots["'][\s\S]*?>/i.test(html)) {
+      html = html.replace(/<meta\s+name=["']robots["'][\s\S]*?>/i, noindexTag);
+    } else {
+      html = html.replace('</head>', `  ${noindexTag}\n</head>`);
+    }
+    html = html.replace(/<link\s+rel=["']canonical["'][\s\S]*?>/gi, '');
   } else {
-    html = html.replace('</head>', `  ${canonicalTag}\n</head>`);
+    // 3. Replace or Inject <link rel="canonical"> for valid indexable routes
+    const canonicalTag = `<link rel="canonical" href="${escapeHtml(seo.canonicalUrl)}" />`;
+    if (/<link\s+rel=["']canonical["'][\s\S]*?>/i.test(html)) {
+      html = html.replace(/<link\s+rel=["']canonical["'][\s\S]*?>/i, canonicalTag);
+    } else {
+      html = html.replace('</head>', `  ${canonicalTag}\n</head>`);
+    }
   }
 
   // 4. Replace Open Graph tags

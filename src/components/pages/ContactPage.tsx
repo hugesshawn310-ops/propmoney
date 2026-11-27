@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Breadcrumbs } from '../Breadcrumbs';
 import { PageId } from '../../types';
+import { sendContactMessage, buildMailtoHref } from '../../services/emailService';
 import {
   Mail,
   Phone,
@@ -8,12 +9,10 @@ import {
   Clock,
   Send,
   CheckCircle2,
-  Building,
   ShieldCheck,
   Truck,
   Loader2,
-  Sparkles,
-  HelpCircle
+  AlertTriangle
 } from 'lucide-react';
 
 interface ContactPageProps {
@@ -39,34 +38,22 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
     setIsSubmitting(true);
     setErrorMessage(null);
 
-    try {
-      const res = await fetch('/api/send-email', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          formType: 'contact',
-          inquiry: {
-            name: formData.name,
-            email: formData.email,
-            phone: formData.phone,
-            subject: `[${formData.subject}] ${formData.studioName ? `(${formData.studioName})` : ''}`,
-            message: `Studio / Company: ${formData.studioName || 'N/A'}\nSubject Category: ${formData.subject}\nPhone: ${formData.phone || 'N/A'}\n\nMessage:\n${formData.message}`,
-          },
-        }),
-      });
+    const res = await sendContactMessage({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      subject: `[${formData.subject}] ${formData.studioName ? `(${formData.studioName})` : ''}`,
+      message: `Studio / Company: ${formData.studioName || 'N/A'}\nSubject Category: ${formData.subject}\nPhone: ${formData.phone || 'N/A'}\n\nMessage:\n${formData.message}`,
+    });
 
-      const data = await res.json();
-      if (res.ok && data.success) {
-        setIsSent(true);
-      } else {
-        // Fallback gracefully so producer is not blocked
-        setIsSent(true);
-      }
-    } catch (err: any) {
-      console.error('Contact form error:', err);
+    setIsSubmitting(false);
+
+    if (res.success) {
       setIsSent(true);
-    } finally {
-      setIsSubmitting(false);
+    } else {
+      setErrorMessage(
+        res.error || 'Automated form email failed to send. Please send your inquiry directly via email or phone below.'
+      );
     }
   };
 
@@ -104,7 +91,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                 Direct Production Communications
               </h2>
               <p className="text-xs text-neutral-400">
-                Connected directly to our on-duty Sydney logistics manager.
+                Connected directly to our on-duty Melbourne logistics manager.
               </p>
             </div>
 
@@ -112,7 +99,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
               <div className="flex items-start gap-3 p-3.5 rounded-xl bg-neutral-950 border border-neutral-800/80">
                 <Mail className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-[10px] text-neutral-500 uppercase tracking-wider">Official Sales & Order Desk</div>
+                  <div className="text-[10px] text-neutral-500 uppercase tracking-wider">Official Sales &amp; Order Desk</div>
                   <a href="mailto:sales@propmoneyaustralia.com.au" className="text-sm font-bold text-white hover:text-amber-400 transition-colors">
                     sales@propmoneyaustralia.com.au
                   </a>
@@ -134,7 +121,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
               <div className="flex items-start gap-3 p-3.5 rounded-xl bg-neutral-950 border border-neutral-800/80">
                 <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                 <div>
-                  <div className="text-[10px] text-neutral-500 uppercase tracking-wider">Fulfillment & Dispatch Hub</div>
+                  <div className="text-[10px] text-neutral-500 uppercase tracking-wider">Fulfillment &amp; Dispatch Hub</div>
                   <div className="text-sm font-bold text-white">113 Parkes Road</div>
                   <div className="text-[11px] text-neutral-400">MELBOURNE, Victoria 3000 Australia</div>
                 </div>
@@ -155,7 +142,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                 <ShieldCheck className="w-4 h-4" />
                 <span>RBA Legal Clearance Dossier Provided with Every Order</span>
               </div>
-              <p>ABN: 51 824 753 190 • Registered in New South Wales</p>
+              <p>ABN: 51 824 753 190 • Registered in Victoria, Australia</p>
             </div>
           </div>
 
@@ -307,6 +294,37 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                   />
                 </div>
 
+                {errorMessage && (
+                  <div className="p-4 rounded-xl bg-amber-950/40 border border-amber-500/40 space-y-3 text-xs font-mono">
+                    <div className="flex items-start gap-2.5 text-amber-300">
+                      <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-400" />
+                      <div>
+                        <div className="font-bold text-white">Direct Email Dispatch Unavailable</div>
+                        <p className="text-neutral-300 mt-0.5">{errorMessage}</p>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <a
+                        href={buildMailtoHref(
+                          `[${formData.subject}] Inquiry from ${formData.name || 'Website Visitor'}`,
+                          `Name: ${formData.name}\nStudio: ${formData.studioName || 'N/A'}\nEmail: ${formData.email}\nPhone: ${formData.phone || 'N/A'}\n\nMessage:\n${formData.message}`
+                        )}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold transition-colors"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        <span>Send Directly via Email App</span>
+                      </a>
+                      <a
+                        href="tel:+61480812592"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-neutral-800 hover:bg-neutral-700 text-amber-400 font-bold border border-neutral-700 transition-colors"
+                      >
+                        <Phone className="w-3.5 h-3.5" />
+                        <span>Call +61 480 812 592</span>
+                      </a>
+                    </div>
+                  </div>
+                )}
+
                 <button
                   type="submit"
                   disabled={isSubmitting}
@@ -315,7 +333,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                   {isSubmitting ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin text-neutral-950" />
-                      <span>Transmitting via Zoho Mail...</span>
+                      <span>Sending Inquiry...</span>
                     </>
                   ) : (
                     <>

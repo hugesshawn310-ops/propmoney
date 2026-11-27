@@ -24,9 +24,9 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Cinematography & Props',
     image: '/hero-fullscreen.jpg',
     relatedProductSlugs: [
-      'buy-counterfeit-aud-100-dollar-banknotes',
-      'buy-counterfeit-aud-50-dollar-banknotes',
-      'buy-counterfeit-aud-20-dollar-banknotes'
+      '100-aud-prop-notes-stack',
+      '50-aud-prop-notes-stack',
+      '20-aud-prop-notes-stack'
     ],
     content: `
 ## The Art and Law of Screen Currency in Australia
@@ -63,8 +63,8 @@ State film bodies—including Screen Australia, Screen NSW, VicScreen, and Scree
     category: 'Legal & Clearance',
     image: '/hero-australian-cash.jpg',
     relatedProductSlugs: [
-      'buy-counterfeit-aud-50-dollar-banknotes',
-      'buy-counterfeit-aud-100-dollar-banknotes'
+      '50-aud-prop-notes-stack',
+      '100-aud-prop-notes-stack'
     ],
     content: `
 ## Guidelines for Sourcing and Clearing Replica Currency in Australia

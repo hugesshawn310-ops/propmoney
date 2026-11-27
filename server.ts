@@ -5,6 +5,7 @@ import fs from 'fs';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import { processEmail } from './server/emailHandler';
+import { saveOrder, findOrder } from './server/orderStore';
 import { generateSitemapXml, generateRobotsTxt } from './server/sitemapHandler';
 import { resolveRouteSeo } from './server/seoRenderer';
 import { injectSeoIntoHtml } from './server/htmlInjector';
@@ -14,6 +15,9 @@ dotenv.config();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
 const isProd = process.env.NODE_ENV === 'production';
+
+const ALLOWED_FORM_TYPES = new Set(['order', 'quote', 'inquiry', 'concierge', 'newsletter', 'contact']);
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 async function startServer() {
   const app = express();
@@ -28,22 +32,139 @@ async function startServer() {
   });
 
   // Middleware for body parsing
-  app.use(express.json({ limit: '10mb' }));
+  app.use(express.json({ limit: '2mb' }));
   app.use(express.urlencoded({ extended: true }));
 
   // API Route: Send Email via Zoho SMTP
   app.post('/api/send-email', async (req, res) => {
     try {
-      const result = await processEmail(req.body);
+      const body = req.body || {};
+      if (!body.formType || !ALLOWED_FORM_TYPES.has(body.formType)) {
+        return res.status(400).json({ success: false, code: 'INVALID_FORM_TYPE', error: 'Invalid form submission type.' });
+      }
+
+      // Extract sender email for basic server-side validation
+      const senderEmail =
+        body.customer?.email ||
+        body.studioQuote?.email ||
+        body.inquiry?.email ||
+        body.concierge?.email ||
+        body.newsletter?.email ||
+        '';
+
+      if (!senderEmail || !EMAIL_REGEX.test(String(senderEmail).trim())) {
+        return res.status(400).json({ success: false, code: 'INVALID_EMAIL', error: 'Please provide a valid email address.' });
+      }
+
+      // Save order record in session store if this is an order submission
+      if (body.formType === 'order' && body.orderNumber && body.customer) {
+        saveOrder({
+          orderNumber: String(body.orderNumber),
+          email: String(body.customer.email),
+          fullName: String(body.customer.fullName || ''),
+          productionCompany: String(body.customer.productionCompany || ''),
+          address: String(body.customer.address || ''),
+          suburb: String(body.customer.suburb || ''),
+          state: String(body.customer.state || ''),
+          postcode: String(body.customer.postcode || ''),
+          deliveryMethod: String(body.customer.deliveryMethod || 'express'),
+          paymentMethod: String(body.customer.paymentMethod || 'invoice_link'),
+          items: Array.isArray(body.items) ? body.items : [],
+          grandTotal: Number(body.pricing?.grandTotal || 0),
+          createdAt: new Date().toISOString(),
+        });
+      }
+
+      const result = await processEmail(body);
       if (result.success) {
         return res.json({ success: true, message: result.message });
-      } else {
-        return res.status(500).json({ success: false, error: result.message, details: result.details });
       }
+
+      const status = result.code === 'SMTP_NOT_CONFIGURED' ? 503 : 500;
+      return res.status(status).json({
+        success: false,
+        code: result.code || 'EMAIL_FAILED',
+        error: result.message,
+      });
     } catch (err: any) {
       console.error('Unhandled API send-email error:', err);
-      return res.status(500).json({ success: false, error: err?.message || 'Internal server error' });
+      return res.status(500).json({ success: false, code: 'INTERNAL_ERROR', error: 'Internal server error' });
     }
+  });
+
+  // API Route: Track Order Lookup
+  app.post('/api/track-order', (req, res) => {
+    const { orderNumber, email } = req.body || {};
+    if (!orderNumber || !email) {
+      return res.status(400).json({ error: 'Order Number and Email are required.' });
+    }
+
+    const cleanOrder = String(orderNumber).trim().toUpperCase();
+    const cleanEmail = String(email).trim().toLowerCase();
+
+    const stored = findOrder(cleanOrder, cleanEmail);
+    if (stored) {
+      return res.json({
+        orderNumber: stored.orderNumber,
+        email: stored.email,
+        productionCompany: stored.productionCompany || 'Private Production',
+        projectName: 'Submitted Studio Order',
+        orderDate: new Date(stored.createdAt).toLocaleDateString('en-AU', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+        }),
+        estimatedDelivery: stored.deliveryMethod === 'express' ? '1–2 Business Days (Awaiting Payment / Dispatch)' : '2–4 Business Days',
+        carrier: stored.deliveryMethod === 'express' ? 'StarTrack / AusPost Express' : 'Australia Post Tracked Parcel',
+        trackingNumber: 'PENDING-DISPATCH',
+        status: 'processing',
+        statusBadge: 'Order Logged • Awaiting Dispatch',
+        statusDescription: 'Order received by our Melbourne logistics desk. Tracking activates upon carrier collection.',
+        dispatchFacility: {
+          name: 'Central Prop Vault & Dispatch',
+          address: '113 Parkes Road',
+          city: 'Melbourne',
+          state: 'Victoria',
+          postcode: '3000',
+        },
+        deliveryAddress: {
+          recipient: stored.fullName,
+          productionCompany: stored.productionCompany || stored.fullName,
+          facility: stored.productionCompany || 'Delivery Address',
+          street: stored.address,
+          suburb: stored.suburb,
+          state: stored.state,
+          postcode: stored.postcode,
+        },
+        items: stored.items.map((item, idx) => ({
+          id: item.id || `item-${idx}`,
+          name: item.name,
+          denomination: item.denomination,
+          notesCount: item.notesCount,
+          quantity: item.quantity,
+          securityBatch: 'ALLOCATING-BATCH',
+          serialPrefix: 'PENDING-SEAL',
+        })),
+        timeline: [
+          {
+            id: 't-0',
+            date: 'Today',
+            time: new Date(stored.createdAt).toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit' }),
+            location: 'AUS PROP CASH Production Portal',
+            title: 'Order Logged & Invoice Requested',
+            description: 'Awaiting settlement confirmation and Melbourne prop vault allocation.',
+            status: 'processing',
+            completed: true,
+          },
+        ],
+        tamperSealId: 'ASSIGNED-AT-PACKING',
+        rbaComplianceRef: `RBA-${stored.state || 'VIC'}-${stored.orderNumber}`,
+        customsDeclarationNote: 'Certified non-negotiable theatrical cinema prop currency.',
+      });
+    }
+
+    // No newly submitted order matched; return 404 so client checks verified demo orders
+    return res.status(404).json({ found: false });
   });
 
   // API Route: Health check
@@ -51,9 +172,7 @@ async function startServer() {
     res.json({
       status: 'ok',
       service: 'AUS PROP CASH Email & Order Server',
-      smtpUser: process.env.SMTP_USER || 'sales@propmoneyaustralia.com.au',
-      smtpHost: process.env.SMTP_HOST || 'smtp.zoho.com',
-      smtpPort: process.env.SMTP_PORT || '465',
+      smtpConfigured: Boolean(process.env.SMTP_PASS),
     });
   });
 

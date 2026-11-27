@@ -7,13 +7,12 @@ import {
   MapPin,
   Clapperboard,
   Sparkles,
-  ArrowRight,
-  Loader2
+  Loader2,
+  AlertTriangle
 } from 'lucide-react';
 
 import { PageId } from '../types';
-import { PAGE_ROUTES } from './Breadcrumbs';
-import { sendNewsletterSubscription } from '../services/emailService';
+import { sendNewsletterSubscription, buildMailtoHref } from '../services/emailService';
 
 interface FooterProps {
   onCityClick?: (city: string) => void;
@@ -24,6 +23,7 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ onCityClick, onOpenCompliance, onNavigatePage }) => {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterSuccess, setNewsletterSuccess] = useState(false);
+  const [newsletterError, setNewsletterError] = useState<string | null>(null);
   const [isSubmittingNewsletter, setIsSubmittingNewsletter] = useState(false);
 
   const handleNav = (e: React.MouseEvent, page: PageId) => {
@@ -37,13 +37,15 @@ export const Footer: React.FC<FooterProps> = ({ onCityClick, onOpenCompliance, o
     e.preventDefault();
     if (!newsletterEmail.trim()) return;
     setIsSubmittingNewsletter(true);
-    try {
-      await sendNewsletterSubscription(newsletterEmail.trim());
-    } catch (err) {
-      console.error('Newsletter submit error:', err);
-    } finally {
-      setIsSubmittingNewsletter(false);
+    setNewsletterError(null);
+
+    const res = await sendNewsletterSubscription(newsletterEmail.trim());
+    setIsSubmittingNewsletter(false);
+
+    if (res.success) {
       setNewsletterSuccess(true);
+    } else {
+      setNewsletterError(res.error || 'Could not send guide automatically right now.');
     }
   };
 
@@ -78,33 +80,52 @@ export const Footer: React.FC<FooterProps> = ({ onCityClick, onOpenCompliance, o
 
             <div className="lg:col-span-6">
               {!newsletterSuccess ? (
-                <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-2">
-                  <div className="relative flex-1">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-500" />
-                    <input
-                      type="email"
-                      required
-                      placeholder="Enter studio or production email..."
-                      value={newsletterEmail}
-                      onChange={(e) => setNewsletterEmail(e.target.value)}
-                      className="w-full bg-neutral-900 text-xs text-white pl-9 pr-3 py-3 rounded-xl border border-neutral-700 focus:border-amber-400 focus:outline-hidden font-mono"
-                    />
-                  </div>
-                  <button
-                    type="submit"
-                    disabled={isSubmittingNewsletter}
-                    className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-70 text-neutral-950 font-bold text-xs font-mono uppercase tracking-wider transition-colors shrink-0 shadow-lg flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    {isSubmittingNewsletter ? (
-                      <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                        <span>Sending...</span>
-                      </>
-                    ) : (
-                      <span>Claim 10% Code</span>
-                    )}
-                  </button>
-                </form>
+                <>
+                  <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-2">
+                    <div className="relative flex-1">
+                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-500" />
+                      <input
+                        type="email"
+                        required
+                        placeholder="Enter studio or production email..."
+                        value={newsletterEmail}
+                        onChange={(e) => setNewsletterEmail(e.target.value)}
+                        className="w-full bg-neutral-900 text-xs text-white pl-9 pr-3 py-3 rounded-xl border border-neutral-700 focus:border-amber-400 focus:outline-hidden font-mono"
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      disabled={isSubmittingNewsletter}
+                      className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-70 text-neutral-950 font-bold text-xs font-mono uppercase tracking-wider transition-colors shrink-0 shadow-lg flex items-center justify-center gap-1.5 cursor-pointer"
+                    >
+                      {isSubmittingNewsletter ? (
+                        <>
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          <span>Sending...</span>
+                        </>
+                      ) : (
+                        <span>Claim 10% Code</span>
+                      )}
+                    </button>
+                  </form>
+                  {newsletterError && (
+                    <div className="mt-2 p-3 rounded-xl bg-amber-950/40 border border-amber-500/40 text-amber-200 font-mono text-[11px] flex flex-wrap items-center justify-between gap-2">
+                      <span className="flex items-center gap-1.5">
+                        <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                        <span>{newsletterError}</span>
+                      </span>
+                      <a
+                        href={buildMailtoHref(
+                          'Request 10% Studio Code & Permitting Guide',
+                          `Please send the 10% studio discount code and permitting guide to: ${newsletterEmail}`
+                        )}
+                        className="text-amber-400 font-bold underline"
+                      >
+                        Email us directly
+                      </a>
+                    </div>
+                  )}
+                </>
               ) : (
                 <div className="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-emerald-300 flex items-center gap-3 font-mono text-xs">
                   <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0" />
@@ -220,7 +241,7 @@ export const Footer: React.FC<FooterProps> = ({ onCityClick, onOpenCompliance, o
                   <span>RBA Legal Guidelines</span>
                 </a>
               </li>
-              <li><a href="/studio-portal" onClick={(e) => handleNav(e, 'studio-portal')} className="hover:text-amber-400 transition-colors text-left block">StarTrack Express Tracking</a></li>
+              <li><a href="/studio-portal#tracking" onClick={(e) => handleNav(e, 'studio-portal')} className="hover:text-amber-400 transition-colors text-left block">Track Order &amp; Express Shipping</a></li>
             </ul>
           </div>
 

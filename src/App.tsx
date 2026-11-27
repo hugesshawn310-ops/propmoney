@@ -24,18 +24,29 @@ import { PAGE_ROUTES } from './components/Breadcrumbs';
 import { CheckCircle2 } from 'lucide-react';
 
 export default function App() {
-  // Cart State with initial item to showcase immediate value
-  const initialProduct = PRODUCTS.find((p) => p.denomination === '50') || PRODUCTS[0];
-  const [cartItems, setCartItems] = useState<CartItem[]>([
-    {
-      cartItemId: 'init-sample-stack',
-      product: initialProduct,
-      stackSize: '100',
-      notesCount: 100,
-      pricePerUnit: Number((initialProduct.basePrice * 1.8).toFixed(2)),
-      quantity: 1,
-    },
-  ]);
+  // Cart State persisted locally, starting empty for new visitors
+  const [cartItems, setCartItems] = useState<CartItem[]>(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        const saved = window.localStorage.getItem('aus_prop_cash_cart');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch {
+        // Ignore storage read errors
+      }
+    }
+    return [];
+  });
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('aus_prop_cash_cart', JSON.stringify(cartItems));
+    } catch {
+      // Ignore storage write errors
+    }
+  }, [cartItems]);
 
   // Page Routing State: each header menu leads to its own dedicated page
   const [currentPage, setCurrentPage] = useState<PageId>('home');

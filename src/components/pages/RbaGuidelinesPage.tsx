@@ -324,7 +324,7 @@ export const RbaGuidelinesPage: React.FC<RbaGuidelinesPageProps> = ({ onNavigate
 
             <div className="text-xs font-mono text-neutral-300 space-y-3 bg-neutral-950 p-4 rounded-xl border border-neutral-800">
               <p>
-                <strong>ISSUER:</strong> AUS PROP CASH PTY LTD (ABN 48 912 841 029)
+                <strong>ISSUER:</strong> AUS PROP CASH PTY LTD (ABN 51 824 753 190)
               </p>
               <p>
                 <strong>CLEARANCE CLASS:</strong> Motion Picture & Theatrical Stage Property (Non-Negotiable)

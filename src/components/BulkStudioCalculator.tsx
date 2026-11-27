@@ -1,20 +1,17 @@
 import React, { useState } from 'react';
 import {
   Calculator,
-  Briefcase,
-  Film,
-  Building,
   CheckCircle,
   FileCheck,
   Send,
   Sparkles,
-  Percent,
-  Download,
-  Loader2
+  Loader2,
+  AlertTriangle,
+  Mail
 } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
 import { Product } from '../types';
-import { sendQuoteRequest } from '../services/emailService';
+import { sendQuoteRequest, buildMailtoHref } from '../services/emailService';
 
 interface BulkStudioCalculatorProps {
   onAddBulkToCart: (product: Product, quantity: number, pricePerUnit: number) => void;
@@ -25,6 +22,7 @@ export const BulkStudioCalculator: React.FC<BulkStudioCalculatorProps> = ({ onAd
   const [selectedDenom, setSelectedDenom] = useState<string>('50');
   const [customStacksCount, setCustomStacksCount] = useState<number>(20);
   const [quoteSubmitted, setQuoteSubmitted] = useState(false);
+  const [quoteError, setQuoteError] = useState<string | null>(null);
   const [isSubmittingQuote, setIsSubmittingQuote] = useState(false);
 
   // Form for direct invoice request
@@ -90,26 +88,29 @@ export const BulkStudioCalculator: React.FC<BulkStudioCalculatorProps> = ({ onAd
   const handleQuoteSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmittingQuote(true);
-    try {
-      await sendQuoteRequest({
-        studioName,
-        abn,
-        email,
-        presetTitle: activePreset.title,
-        productName: product.name,
-        stacksCount,
-        totalNotes: stacksCount * 100,
-        singleBrickPrice,
-        discountTier,
-        finalSubtotal,
-        gstAmount,
-        totalIncGst,
-      });
-    } catch (err) {
-      console.error('Quote email error:', err);
-    } finally {
-      setIsSubmittingQuote(false);
+    setQuoteError(null);
+
+    const res = await sendQuoteRequest({
+      studioName,
+      abn,
+      email,
+      presetTitle: activePreset.title,
+      productName: product.name,
+      stacksCount,
+      totalNotes: stacksCount * 100,
+      singleBrickPrice,
+      discountTier,
+      finalSubtotal,
+      gstAmount,
+      totalIncGst,
+    });
+
+    setIsSubmittingQuote(false);
+
+    if (res.success) {
       setQuoteSubmitted(true);
+    } else {
+      setQuoteError(res.error || 'Automated quote email failed to send. Use the direct email option below.');
     }
   };
 
@@ -340,6 +341,25 @@ export const BulkStudioCalculator: React.FC<BulkStudioCalculatorProps> = ({ onAd
                       />
                     </div>
                   </div>
+                  {quoteError && (
+                    <div className="p-3 rounded-lg bg-amber-950/40 border border-amber-500/40 space-y-2 text-[11px] font-mono text-amber-200">
+                      <div className="flex items-start gap-2">
+                        <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                        <span>{quoteError}</span>
+                      </div>
+                      <a
+                        href={buildMailtoHref(
+                          `[STUDIO QUOTE] ${studioName || 'Production Quote'} - ${stacksCount} Stacks ($${totalIncGst.toFixed(2)} AUD)`,
+                          `Studio / Company: ${studioName}\nABN: ${abn || 'N/A'}\nAccounts Email: ${email}\nConfiguration: ${activePreset.title}\nProduct: ${product.name}\nStacks: ${stacksCount} (${stacksCount * 100} notes)\nEstimated Total (Inc GST): $${totalIncGst.toFixed(2)} AUD`
+                        )}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        <span>Send Quote Request via Email App</span>
+                      </a>
+                    </div>
+                  )}
+
                   <button
                     type="submit"
                     disabled={isSubmittingQuote}
