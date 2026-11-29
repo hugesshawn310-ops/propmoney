@@ -98,7 +98,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               Top Production Currency Stacks
             </h2>
             <p className="text-sm text-neutral-400 mt-1 max-w-xl">
-              Authentic high-definition color calibration across Australian, US, British, Euro, and Canadian banknotes, bundled with film-grade currency straps.
+              Authentic high-definition color calibration across modern Australian, Old Australian Paper (1966–1996), British, Euro, and Canadian banknotes, bundled with film-grade currency straps.
             </p>
           </div>
 

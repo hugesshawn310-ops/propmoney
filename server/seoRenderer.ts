@@ -76,7 +76,7 @@ export function resolveRouteSeo(pathname: string): RouteSeoData {
 
       // Category matching
       let categorySlug = 'australian-dollar';
-      if (product.currency === 'USD') categorySlug = 'us-dollar';
+      if (product.category === 'Old Australian Notes') categorySlug = 'old-australian-notes';
       else if (product.currency === 'GBP') categorySlug = 'british-pound';
       else if (product.currency === 'EUR') categorySlug = 'euro';
       else if (product.currency === 'CAD') categorySlug = 'canadian-dollar';
@@ -238,7 +238,12 @@ export function resolveRouteSeo(pathname: string): RouteSeoData {
 
     if (cat) {
       const canonicalUrl = `${SITE_URL}/shop/${cat.slug}`;
-      const filtered = PRODUCTS.filter((p) => p.category === cat.name || p.currency === cat.currencyCode);
+      const filtered =
+        cat.slug === 'australian-dollar'
+          ? PRODUCTS.filter((p) => p.category === 'Australian Dollars')
+          : cat.slug === 'old-australian-notes'
+          ? PRODUCTS.filter((p) => p.category === 'Old Australian Notes')
+          : PRODUCTS.filter((p) => p.category === cat.name || p.currency === cat.currencyCode);
 
       const categorySchema = {
         '@context': 'https://schema.org',
@@ -316,8 +321,8 @@ export function resolveRouteSeo(pathname: string): RouteSeoData {
   // 3. Shop All Page: /shop
   if (cleanPath === '/shop') {
     const canonicalUrl = `${SITE_URL}/shop`;
-    const title = 'Shop Australian Prop Money & International Replica Banknotes | AUS PROP CASH';
-    const description = 'Explore cinema-grade replica Australian Dollars, US Dollars, Euros, British Pounds, and Canadian Dollars. 100% compliant for 4K film and TV.';
+    const title = 'Shop Australian Prop Money, Old Paper Notes & Replica Banknotes | AUS PROP CASH';
+    const description = 'Explore cinema-grade replica Australian Dollars, Old Australian Paper Notes (1966–1996), Euros, British Pounds, and Canadian Dollars. 100% compliant for 4K film and TV.';
 
     const shopSchema = {
       '@context': 'https://schema.org',
@@ -361,7 +366,7 @@ export function resolveRouteSeo(pathname: string): RouteSeoData {
     <!-- Category Filter Links for Crawlers -->
     <div class="flex flex-wrap gap-2 pt-2">
       <a href="/shop/australian-dollar" class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs font-mono text-neutral-200 hover:text-amber-400">Australian Dollars (AUD)</a>
-      <a href="/shop/us-dollar" class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs font-mono text-neutral-200 hover:text-amber-400">US Dollars (USD)</a>
+      <a href="/shop/old-australian-notes" class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs font-mono text-neutral-200 hover:text-amber-400">Old Australian Notes (1966–1996)</a>
       <a href="/shop/british-pound" class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs font-mono text-neutral-200 hover:text-amber-400">British Pounds (GBP)</a>
       <a href="/shop/euro" class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs font-mono text-neutral-200 hover:text-amber-400">Euros (EUR)</a>
       <a href="/shop/canadian-dollar" class="px-3 py-1.5 rounded-lg bg-neutral-900 border border-neutral-700 text-xs font-mono text-neutral-200 hover:text-amber-400">Canadian Dollars (CAD)</a>
@@ -651,7 +656,7 @@ export function resolveRouteSeo(pathname: string): RouteSeoData {
               name: 'Does AUS PROP CASH comply with international anti-counterfeiting laws outside Australia (such as US, UK, EU, and NZ)?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Yes. Our international replica designs (including AUD, USD, GBP, EUR, and CAD) are meticulously designed in strict accordance with major central bank reproduction regulations, including the US Secret Service Counterfeit Prevention Act, Bank of England guidelines, European Central Bank Decision ECB/2013/10, and Reserve Bank of New Zealand standards. All bills incorporate indelible "FOR MOTION PICTURE USE ONLY" and "PROP SPECIMEN" disclaimers, scaled dimensional offsets, and omitted magnetic security features, ensuring lawful cross-border productions without legal ambiguity.'
+                text: 'Yes. Our replica designs (including modern AUD, Old Australian Paper AUD, GBP, EUR, and CAD) are meticulously designed in strict accordance with major central bank reproduction regulations, including Reserve Bank of Australia guidelines, Bank of England guidelines, European Central Bank Decision ECB/2013/10, Bank of Canada rules, and Reserve Bank of New Zealand standards. All bills incorporate indelible "FOR MOTION PICTURE USE ONLY" and "PROP SPECIMEN" disclaimers, scaled dimensional offsets, and omitted magnetic security features, ensuring lawful cross-border productions without legal ambiguity.'
               }
             },
             {
@@ -729,7 +734,7 @@ export function resolveRouteSeo(pathname: string): RouteSeoData {
     <article class="p-6 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-2">
       <h2 class="text-base font-bold text-white font-mono">Does AUS PROP CASH comply with international anti-counterfeiting laws outside Australia (such as US, UK, EU, and NZ)?</h2>
       <p class="text-xs text-neutral-300 leading-relaxed">
-        Yes. Our international replica designs (including AUD, USD, GBP, EUR, and CAD) are meticulously designed in strict accordance with major central bank reproduction regulations, including the US Secret Service Counterfeit Prevention Act, Bank of England guidelines, European Central Bank Decision ECB/2013/10, and Reserve Bank of New Zealand standards. All bills incorporate indelible "FOR MOTION PICTURE USE ONLY" and "PROP SPECIMEN" disclaimers, scaled dimensional offsets, and omitted magnetic security features.
+        Yes. Our replica designs (including modern AUD, Old Australian Paper AUD, GBP, EUR, and CAD) are meticulously designed in strict accordance with major central bank reproduction regulations, including Reserve Bank of Australia guidelines, Bank of England guidelines, European Central Bank Decision ECB/2013/10, Bank of Canada rules, and Reserve Bank of New Zealand standards. All bills incorporate indelible "FOR MOTION PICTURE USE ONLY" and "PROP SPECIMEN" disclaimers, scaled dimensional offsets, and omitted magnetic security features.
       </p>
     </article>
 
@@ -1285,7 +1290,7 @@ export function resolveRouteSeo(pathname: string): RouteSeoData {
               name: 'Does AUS PROP CASH comply with international anti-counterfeiting laws outside Australia (such as US, UK, EU, and NZ)?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Yes. Our international replica designs (including AUD, USD, GBP, EUR, and CAD) are meticulously designed in strict accordance with major central bank reproduction regulations, including the US Secret Service Counterfeit Prevention Act, Bank of England guidelines, European Central Bank Decision ECB/2013/10, and Reserve Bank of New Zealand standards. All bills incorporate indelible "FOR MOTION PICTURE USE ONLY" and "PROP SPECIMEN" disclaimers, scaled dimensional offsets, and omitted magnetic security features, ensuring lawful cross-border productions without legal ambiguity.'
+                text: 'Yes. Our replica designs (including modern AUD, Old Australian Paper AUD, GBP, EUR, and CAD) are meticulously designed in strict accordance with major central bank reproduction regulations, including Reserve Bank of Australia guidelines, Bank of England guidelines, European Central Bank Decision ECB/2013/10, Bank of Canada rules, and Reserve Bank of New Zealand standards. All bills incorporate indelible "FOR MOTION PICTURE USE ONLY" and "PROP SPECIMEN" disclaimers, scaled dimensional offsets, and omitted magnetic security features, ensuring lawful cross-border productions without legal ambiguity.'
               }
             },
             {

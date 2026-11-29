@@ -8,6 +8,7 @@ interface BanknoteVisualProps {
   isCompact?: boolean;
   onCameraTestClick?: () => void;
   interactiveCameraPreview?: boolean;
+  isHeritagePaper?: boolean;
 }
 
 export const BanknoteVisual: React.FC<BanknoteVisualProps> = ({
@@ -15,12 +16,37 @@ export const BanknoteVisual: React.FC<BanknoteVisualProps> = ({
   showStackEffect = true,
   isCompact = false,
   interactiveCameraPreview = false,
+  isHeritagePaper = false,
 }) => {
   const [isCameraActive, setIsCameraActive] = useState(false);
   const [isFlipped, setIsFlipped] = useState(false);
 
   // Palette definitions matching authentic currency tones
   const palettes = {
+    '1': {
+      bg: 'from-amber-800 via-amber-900 to-stone-950',
+      border: 'border-amber-500/60',
+      textAccent: 'text-amber-200',
+      accentBg: 'bg-amber-700',
+      bandBg: 'bg-stone-900 text-amber-200',
+      num: '1',
+      name: 'ONE DOLLAR',
+      heroFigure: '1966–1984 HERITAGE PAPER',
+      badge: 'VINTAGE SEPIA PAPER',
+      hologramHue: 'from-amber-200 via-yellow-500 to-stone-400',
+    },
+    '2': {
+      bg: 'from-emerald-700 via-green-800 to-stone-950',
+      border: 'border-emerald-400/60',
+      textAccent: 'text-emerald-200',
+      accentBg: 'bg-emerald-600',
+      bandBg: 'bg-emerald-950 text-emerald-100',
+      num: '2',
+      name: 'TWO DOLLARS',
+      heroFigure: '1966–1988 HERITAGE PAPER',
+      badge: 'VINTAGE MOSS PAPER',
+      hologramHue: 'from-emerald-200 via-lime-400 to-amber-200',
+    },
     '5': {
       bg: 'from-pink-600 via-pink-700 to-fuchsia-900',
       border: 'border-pink-400/60',
@@ -201,7 +227,7 @@ export const BanknoteVisual: React.FC<BanknoteVisualProps> = ({
               </div>
             </div>
 
-            {/* Clear Polymer Simulated Window (Signature Australian Note Feature) */}
+            {/* Clear Polymer Simulated Window or Heritage Watermark Medallion */}
             <div className="relative w-12 sm:w-16 h-14 sm:h-18 rounded-md bg-black/40 border border-white/40 shadow-inner flex flex-col items-center justify-center overflow-hidden">
               {/* Iridescent faux holographic sheen */}
               <div
@@ -215,7 +241,7 @@ export const BanknoteVisual: React.FC<BanknoteVisualProps> = ({
                 <span className="text-[9px] font-bold text-amber-200">${palette.num}</span>
               </div>
               <div className="absolute bottom-0 text-[6px] text-white/60 uppercase tracking-tighter">
-                CLEAR WINDOW
+                {isHeritagePaper ? 'WATERMARK' : 'CLEAR WINDOW'}
               </div>
             </div>
           </div>
@@ -234,7 +260,7 @@ export const BanknoteVisual: React.FC<BanknoteVisualProps> = ({
             {/* Center Legal & Scenic Line Motif */}
             <div className="hidden sm:block text-right">
               <div className="text-[9px] font-mono font-bold text-white/90 bg-black/30 px-2 py-1 rounded border border-white/10">
-                {palette.heroFigure}
+                {isHeritagePaper ? '1966–1996 PAPER SERIES' : palette.heroFigure}
               </div>
               <div className="text-[7.5px] font-mono text-white/70 mt-1">
                 CRIMES (CURRENCY) ACT 1981 COMPLIANT
@@ -249,7 +275,7 @@ export const BanknoteVisual: React.FC<BanknoteVisualProps> = ({
               <span>RBA SECTION 22 VERIFIED</span>
             </div>
             <div className="text-[8px] sm:text-[9px] font-mono tracking-widest text-white/80">
-              SERIES: AUS-PROP-2026
+              {isHeritagePaper ? 'SERIES: AUS-PAPER-HERITAGE' : 'SERIES: AUS-PROP-2026'}
             </div>
           </div>
         </div>

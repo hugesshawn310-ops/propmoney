@@ -5,8 +5,8 @@ import { CATEGORIES } from '../data/categories';
 import { BLOG_POSTS } from '../data/blogData';
 
 export const CATEGORY_SLUG_TO_CODE: Record<string, string> = {
-  'australian-dollar': 'AUD',
-  'us-dollar': 'USD',
+  'australian-dollar': 'Australian Dollars',
+  'old-australian-notes': 'Old Australian Notes',
   'british-pound': 'GBP',
   'euro': 'EUR',
   'canadian-dollar': 'CAD',
@@ -14,11 +14,16 @@ export const CATEGORY_SLUG_TO_CODE: Record<string, string> = {
 
 export const CURRENCY_TO_CATEGORY_SLUG: Record<string, string> = {
   AUD: 'australian-dollar',
-  USD: 'us-dollar',
   GBP: 'british-pound',
   EUR: 'euro',
   CAD: 'canadian-dollar',
 };
+
+export function getCategorySlugForProduct(currency?: string, category?: string): string | undefined {
+  if (category === 'Old Australian Notes') return 'old-australian-notes';
+  if (category === 'Australian Dollars') return 'australian-dollar';
+  return currency ? CURRENCY_TO_CATEGORY_SLUG[currency] : undefined;
+}
 
 export interface RouteState {
   page: PageId;
@@ -156,8 +161,8 @@ export function getRouteMetadata(route: RouteState): { title: string; descriptio
       description: 'Buy cinema-grade Australian Dollar (AUD) prop money. Anti-glare 110gsm notes, RBA Section 22 compliant. Fast express shipping across Australia.',
     },
     shop: {
-      title: 'Shop Australian Prop Money & International Replica Banknotes | AUS PROP CASH',
-      description: 'Explore cinema-grade replica Australian Dollars, US Dollars, Euros, British Pounds, and Canadian Dollars. 100% compliant for 4K film and TV.',
+      title: 'Shop Australian Prop Money, Old Paper Notes & Replica Banknotes | AUS PROP CASH',
+      description: 'Explore cinema-grade replica Australian Dollars, Old Australian Paper Notes (1966–1996), Euros, British Pounds, and Canadian Dollars. 100% compliant for 4K film and TV.',
     },
     'full-stacks': {
       title: 'Full Strapped 100-Note Prop Cash Bricks | AUS PROP CASH',

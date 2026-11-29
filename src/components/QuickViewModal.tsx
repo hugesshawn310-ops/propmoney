@@ -147,6 +147,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
                     denomination={product.denomination}
                     showStackEffect={true}
                     interactiveCameraPreview={true}
+                    isHeritagePaper={product.category === 'Old Australian Notes'}
                   />
                   <div className="text-center mt-2">
                     <span className="text-[10px] text-neutral-400 font-mono">

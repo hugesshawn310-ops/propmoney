@@ -3,7 +3,7 @@ import { Product, StackSize, PageId } from '../../types';
 import { STACK_OPTIONS, PRODUCTS } from '../../data/products';
 import { Breadcrumbs } from '../Breadcrumbs';
 import { BanknoteVisual } from '../BanknoteVisual';
-import { CURRENCY_TO_CATEGORY_SLUG, isModifiedClick } from '../../utils/router';
+import { getCategorySlugForProduct, isModifiedClick } from '../../utils/router';
 import {
   Star,
   ShieldCheck,
@@ -47,7 +47,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
     (p) => p.category === product.category && p.id !== product.id
   ).slice(0, 3);
 
-  const categorySlug = product.currency ? CURRENCY_TO_CATEGORY_SLUG[product.currency] : undefined;
+  const categorySlug = getCategorySlugForProduct(product.currency, product.category);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
@@ -129,6 +129,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                   denomination={product.denomination}
                   showStackEffect={true}
                   interactiveCameraPreview={true}
+                  isHeritagePaper={product.category === 'Old Australian Notes'}
                 />
               )}
             </div>

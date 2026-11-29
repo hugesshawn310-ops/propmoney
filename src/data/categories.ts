@@ -20,15 +20,15 @@ export const CATEGORIES: Record<string, CategoryInfo> = {
     metaDescription: 'Shop ultra-realistic Reserve Bank of Australia (RBA) compliant AUD replica banknotes ($10, $20, $50, $100). Same-day express dispatch across Australia.',
     description: 'Ultra-realistic cinema-spec Australian Dollar prop banknotes engineered for 4K/8K film, television, music videos, and theater. 100% compliant with RBA guidelines and Crimes (Currency) Act 1981 Section 22.',
   },
-  'us-dollar': {
-    slug: 'us-dollar',
-    name: 'US Dollars',
-    currencyCode: 'USD',
+  'old-australian-notes': {
+    slug: 'old-australian-notes',
+    name: 'Old Australian Notes',
+    currencyCode: 'AUD',
     symbol: '$',
-    h1Title: 'US Dollar (USD) Movie Prop Cash Stacks',
-    metaTitle: 'Buy US Dollar (USD) Prop Money Stacks | AUS PROP CASH',
-    metaDescription: 'Cinema-grade US Dollar replica banknote stacks ($5, $10, $20, $50, $100 USD) with authentic greenbacks and non-reflective 110gsm paper stock for film.',
-    description: 'Realistic US Dollar prop banknote stacks designed for international films, streaming productions, and photo shoots requiring American currency with camera-ready detail.',
+    h1Title: 'Old Australian Paper Notes (1966–1996 Heritage Prop Stacks)',
+    metaTitle: 'Buy Old Australian Paper Notes ($1, $2, $10, $20, $50, $100) | AUS PROP CASH',
+    metaDescription: 'Shop period-accurate 1966–1996 Old Australian Paper replica banknotes ($1, $2, $10, $20, $50, $100 AUD) for 1970s–90s film, TV dramas, and theatre. RBA Section 22 compliant.',
+    description: 'Period-accurate pre-polymer Old Australian Paper prop banknotes (1966–1996 decimal paper series) including discontinued $1 brown and $2 green notes, plus classic $10, $20, $50, and $100 heritage notes.',
   },
   'british-pound': {
     slug: 'british-pound',

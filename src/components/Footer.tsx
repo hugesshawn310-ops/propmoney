@@ -190,7 +190,7 @@ export const Footer: React.FC<FooterProps> = ({ onCityClick, onOpenCompliance, o
             </h4>
             <ul className="space-y-2 text-xs">
               <li><a href="/shop/australian-dollar" onClick={(e) => handleNav(e, 'shop', 'australian-dollar')} className="hover:text-amber-400 transition-colors text-left block">Australian Dollars (AUD Stacks)</a></li>
-              <li><a href="/shop/us-dollar" onClick={(e) => handleNav(e, 'shop', 'us-dollar')} className="hover:text-amber-400 transition-colors text-left block">US Dollars (USD Greenbacks)</a></li>
+              <li><a href="/shop/old-australian-notes" onClick={(e) => handleNav(e, 'shop', 'old-australian-notes')} className="hover:text-amber-400 transition-colors text-left block">Old Australian Notes (1966–1996)</a></li>
               <li><a href="/shop/british-pound" onClick={(e) => handleNav(e, 'shop', 'british-pound')} className="hover:text-amber-400 transition-colors text-left block">British Pounds (GBP Series)</a></li>
               <li><a href="/shop/euro" onClick={(e) => handleNav(e, 'shop', 'euro')} className="hover:text-amber-400 transition-colors text-left block">Euros (EUR Theatrical Notes)</a></li>
               <li><a href="/full-stacks" onClick={(e) => handleNav(e, 'full-stacks')} className="hover:text-amber-400 transition-colors text-left block">Full 100-Note Strapped Bricks</a></li>

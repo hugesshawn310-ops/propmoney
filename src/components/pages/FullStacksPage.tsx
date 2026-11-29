@@ -27,10 +27,13 @@ export const FullStacksPage: React.FC<FullStacksPageProps> = ({
   onQuickView,
 }) => {
   const [selectedCurrency, setSelectedCurrency] = useState<string>('all');
-  // Single denomination stacks filtered by currency
+  // Single denomination stacks filtered by currency/series
   const singleStacks = PRODUCTS.filter((p) => {
     if (p.denomination === 'bundle') return false;
     if (selectedCurrency === 'all') return true;
+    if (selectedCurrency === 'Australian Dollars' || selectedCurrency === 'Old Australian Notes') {
+      return p.category === selectedCurrency;
+    }
     return p.currency === selectedCurrency || p.category === selectedCurrency;
   });
 
@@ -190,8 +193,8 @@ export const FullStacksPage: React.FC<FullStacksPageProps> = ({
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
             {[
               { id: 'all', label: 'All Currencies' },
-              { id: 'AUD', label: 'AUD' },
-              { id: 'USD', label: 'USD' },
+              { id: 'Australian Dollars', label: 'AUD' },
+              { id: 'Old Australian Notes', label: 'Old AUD (1966–96)' },
               { id: 'GBP', label: 'GBP' },
               { id: 'EUR', label: 'EUR' },
               { id: 'CAD', label: 'CAD' },

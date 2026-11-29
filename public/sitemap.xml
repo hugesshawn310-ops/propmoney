@@ -80,8 +80,8 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://www.propmoneyaustralia.com.au/shop/us-dollar</loc>
-    <lastmod>2026-11-27</lastmod>
+    <loc>https://www.propmoneyaustralia.com.au/shop/old-australian-notes</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -164,53 +164,63 @@
     </image:image>
   </url>
   <url>
-    <loc>https://www.propmoneyaustralia.com.au/product/100-usd-prop-notes-stack</loc>
-    <lastmod>2026-11-27</lastmod>
+    <loc>https://www.propmoneyaustralia.com.au/product/1-aud-old-paper-prop-notes-stack</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/100-usd-prop-notes-stack.jpg</image:loc>
-      <image:title>$100 USD Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/1-aud-old-paper-prop-notes-stack.jpg</image:loc>
+      <image:title>$1 AUD Old Paper Note Prop Stack (1966–1984) - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://www.propmoneyaustralia.com.au/product/50-usd-prop-notes-stack</loc>
-    <lastmod>2026-11-27</lastmod>
+    <loc>https://www.propmoneyaustralia.com.au/product/2-aud-old-paper-prop-notes-stack</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/50-usd-prop-notes-stack.jpg</image:loc>
-      <image:title>$50 USD Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/2-aud-old-paper-prop-notes-stack.jpg</image:loc>
+      <image:title>$2 AUD Old Paper Note Prop Stack (1966–1988) - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://www.propmoneyaustralia.com.au/product/20-usd-prop-notes-stack</loc>
-    <lastmod>2026-11-27</lastmod>
+    <loc>https://www.propmoneyaustralia.com.au/product/10-aud-old-paper-prop-notes-stack</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/20-usd-prop-notes-stack.jpg</image:loc>
-      <image:title>$20 USD Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/10-aud-old-paper-prop-notes-stack.jpg</image:loc>
+      <image:title>$10 AUD Old Paper Note Prop Stack (1966–1993) - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://www.propmoneyaustralia.com.au/product/10-usd-prop-notes-stack</loc>
-    <lastmod>2026-11-27</lastmod>
+    <loc>https://www.propmoneyaustralia.com.au/product/20-aud-old-paper-prop-notes-stack</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/10-usd-prop-notes-stack.jpg</image:loc>
-      <image:title>$10 USD Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/20-aud-old-paper-prop-notes-stack.jpg</image:loc>
+      <image:title>$20 AUD Old Paper Note Prop Stack (1966–1994) - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://www.propmoneyaustralia.com.au/product/5-usd-prop-notes-stack</loc>
-    <lastmod>2026-11-27</lastmod>
+    <loc>https://www.propmoneyaustralia.com.au/product/50-aud-old-paper-prop-notes-stack</loc>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://www.propmoneyaustralia.com.au/products/5-usd-prop-notes-stack.jpg</image:loc>
-      <image:title>$5 USD Cinema Prop Notes Stack - 4K Film Prop Currency</image:title>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/50-aud-old-paper-prop-notes-stack.jpg</image:loc>
+      <image:title>$50 AUD Old Paper Note Prop Stack (1973–1995) - 4K Film Prop Currency</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.propmoneyaustralia.com.au/product/100-aud-old-paper-prop-notes-stack</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.propmoneyaustralia.com.au/products/100-aud-old-paper-prop-notes-stack.jpg</image:loc>
+      <image:title>$100 AUD Old Paper Note Prop Stack (1984–1996) - 4K Film Prop Currency</image:title>
     </image:image>
   </url>
   <url>

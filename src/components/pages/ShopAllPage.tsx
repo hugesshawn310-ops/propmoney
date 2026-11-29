@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 
 import { useEffect } from 'react';
-import { CATEGORY_SLUG_TO_CODE, CURRENCY_TO_CATEGORY_SLUG, isModifiedClick } from '../../utils/router';
+import { CATEGORY_SLUG_TO_CODE, isModifiedClick } from '../../utils/router';
 
 interface ShopAllPageProps {
   onNavigate: (page: PageId, slug?: string) => void;
@@ -45,9 +45,9 @@ export const ShopAllPage: React.FC<ShopAllPageProps> = ({
   }, [initialFilter]);
 
   const filterTabs = [
-    { id: 'all', label: 'All Products (25)', slug: '', href: '/shop' },
-    { id: 'AUD', label: 'Australian Dollars', slug: 'australian-dollar', href: '/shop/australian-dollar' },
-    { id: 'USD', label: 'US Dollars', slug: 'us-dollar', href: '/shop/us-dollar' },
+    { id: 'all', label: `All Products (${PRODUCTS.length})`, slug: '', href: '/shop' },
+    { id: 'Australian Dollars', label: 'Australian Dollars', slug: 'australian-dollar', href: '/shop/australian-dollar' },
+    { id: 'Old Australian Notes', label: 'Old Australian Notes', slug: 'old-australian-notes', href: '/shop/old-australian-notes' },
     { id: 'GBP', label: 'British Pounds', slug: 'british-pound', href: '/shop/british-pound' },
     { id: 'EUR', label: 'Euro', slug: 'euro', href: '/shop/euro' },
     { id: 'CAD', label: 'Canadian Dollars', slug: 'canadian-dollar', href: '/shop/canadian-dollar' },
@@ -59,8 +59,8 @@ export const ShopAllPage: React.FC<ShopAllPageProps> = ({
     if (selectedCategory !== 'all') {
       list = list.filter(
         (p) =>
-          p.currency === selectedCategory ||
           p.category === selectedCategory ||
+          p.currency === selectedCategory ||
           p.denomination === selectedCategory
       );
     }
@@ -112,7 +112,7 @@ export const ShopAllPage: React.FC<ShopAllPageProps> = ({
           Shop All Prop Money
         </h1>
         <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
-          Browse our complete catalog of Australian, US, British, Euro, and Canadian prop banknotes. Engineered with 110gsm direct hybrid matte polymer-paper stock, dual-sided legal compliance markings, and calibrated color profiles for 4K/8K cinema, TV, photography, and training.
+          Browse our complete catalog of modern Australian Dollar, Old Australian Paper (1966–1996), British, Euro, and Canadian prop banknotes. Engineered with 110gsm non-reflective studio matte paper stock, dual-sided legal compliance markings, and calibrated color profiles for 4K/8K cinema, TV, photography, and training.
         </p>
       </div>
 

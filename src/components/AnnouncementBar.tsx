@@ -39,8 +39,9 @@ export const AnnouncementBar: React.FC<AnnouncementBarProps> = ({
               className="bg-transparent text-amber-400 font-bold text-xs focus:outline-hidden cursor-pointer"
             >
               <option value="AUD" className="bg-neutral-900 text-white">$ AUD (Australian Dollar)</option>
-              <option value="USD" className="bg-neutral-900 text-white">$ USD (US Equiv.)</option>
               <option value="NZD" className="bg-neutral-900 text-white">$ NZD (Trans-Tasman)</option>
+              <option value="GBP" className="bg-neutral-900 text-white">£ GBP (British Pound)</option>
+              <option value="EUR" className="bg-neutral-900 text-white">€ EUR (Euro)</option>
             </select>
           </div>
 
